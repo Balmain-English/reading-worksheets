@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2/C1 Reading Worksheet: The Curious Allure of Dining at 35,000 Feet</title>
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --primary-light: #2b548a;
+    --accent: #d97706;
+    --bg: #f4f7f9;
+    --card-bg: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --correct-text: #14532d;
+    --wrong-bg: #fee2e2;
+    --wrong-border: #dc2626;
+    --wrong-text: #7f1d1d;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-bottom: 4px solid var(--accent);
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  header h1 {
+    font-size: 1.9rem;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+
+  header p {
+    opacity: 0.9;
+    font-size: 1rem;
+  }
+
+  .section {
+    padding: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  h2 {
+    color: var(--primary);
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Vocabulary Flip Cards */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .flip-card {
+    background-color: transparent;
+    height: 185px;
+    perspective: 1000px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+
+  .flip-card-front {
+    background-color: #f8fafc;
+    color: var(--primary);
+  }
+
+  .flip-card-front:hover {
+    border-color: var(--primary-light);
+    background-color: #f1f5f9;
+  }
+
+  .vocab-word {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .vocab-pos {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .flip-hint {
+    position: absolute;
+    bottom: 0.6rem;
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .flip-card-back {
+    background-color: var(--primary);
+    color: #ffffff;
+    transform: rotateY(180deg);
+    text-align: left;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .vocab-def {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .vocab-ex {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #cbd5e1;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 0.45rem;
+    width: 100%;
+  }
+
+  /* Reading Text */
+  .reading-box {
+    background: #fcfdfd;
+    border-left: 4px solid var(--primary);
+    padding: 1.5rem 1.75rem;
+    border-radius: 0 8px 8px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.06rem;
+    line-height: 1.8;
+    color: #111827;
+  }
+
+  .reading-box h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.35rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+
+  .reading-box p {
+    margin-bottom: 1.15rem;
+  }
+
+  .reading-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .para-num {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-right: 0.4rem;
+    vertical-align: super;
+  }
+
+  /* Multiple Choice Quiz */
+  .question-block {
+    margin-bottom: 1.75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+  }
+
+  .question-title {
+    font-weight: 700;
+    margin-bottom: 0.85rem;
+    color: var(--text);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 0.95rem;
+  }
+
+  .option-label:hover {
+    background-color: #f8fafc;
+    border-color: #9ca3af;
+  }
+
+  .option-label input[type="radio"] {
+    margin-top: 0.25rem;
+    accent-color: var(--primary);
+  }
+
+  .option-label.correct-choice {
+    background-color: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    font-weight: 600;
+  }
+
+  .option-label.wrong-choice {
+    background-color: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+
+  .feedback {
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    display: none;
+  }
+
+  .feedback.show {
+    display: block;
+  }
+
+  .feedback.correct {
+    background-color: #f0fdf4;
+    color: var(--correct-text);
+    border-left: 3px solid var(--correct-border);
+  }
+
+  .feedback.incorrect {
+    background-color: #fef2f2;
+    color: var(--wrong-text);
+    border-left: 3px solid var(--wrong-border);
+  }
+
+  .quiz-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  button {
+    padding: 0.75rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--primary-light);
+  }
+
+  .btn-secondary {
+    background-color: #e5e7eb;
+    color: var(--text);
+  }
+
+  .btn-secondary:hover {
+    background-color: #d1d5db;
+  }
+
+  .score-banner {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--primary);
+    padding: 0.5rem 1rem;
+    background: #eff6ff;
+    border-radius: 6px;
+    display: none;
+  }
+
+  /* Discussion Questions */
+  .discussion-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .discussion-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+  }
+
+  .discussion-q {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.65rem;
+    font-size: 1rem;
+  }
+
+  .notes-area {
+    width: 100%;
+    min-height: 68px;
+    padding: 0.6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+  }
+
+  .notes-area:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; }
+    .quiz-controls, .flip-hint { display: none; }
+    .flip-card { height: auto; page-break-inside: avoid; }
+    .flip-card-inner { transform: none !important; }
+    .flip-card-front, .flip-card-back {
+      position: static;
+      transform: none;
+      backface-visibility: visible;
+      border-radius: 4px;
+    }
+    .flip-card-back { background: #fff; color: #000; border-top: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="badge">Upper-Intermediate / Advanced (B2–C1) Worksheet</div>
+    <h1>The Curious Allure of Dining at 35,000 Feet</h1>
+    <p>Vocabulary Building, Reading Comprehension &amp; Critical Discussion</p>
+  </header>
+
+  <!-- PART 1: VOCABULARY FLIP CARDS -->
+  <section class="section">
+    <h2>Part 1: Pre-Reading Vocabulary Check</h2>
+    <p class="section-desc">Click each card to flip it and reveal the definition and an example sentence before you read the passage.</p>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </section>
+
+  <!-- PART 2: READING PASSAGE -->
+  <section class="section">
+    <h2>Part 2: Reading Passage</h2>
+    <p class="section-desc">Read the text carefully, paying attention to the author's tone, humor, and main argument.</p>
+    <article class="reading-box">
+      <h3>The Curious Allure of Dining at 35,000 Feet</h3>
+      <p><span class="para-num">[1]</span>Airline food is widely regarded as one of the least appealing aspects of modern travel, yet it consistently evokes a surprising sense of anticipation among passengers. In a witty essay for <em>The Economist</em>, columnist Andrew Palmer examines this curious contradiction, arguing that while in-flight meals are objectively underwhelming, the ritual surrounding them offers a unique and oddly comforting form of satisfaction.</p>
+      <p><span class="para-num">[2]</span>The experience begins with a study in creative marketing. Even before the food arrives, passengers are presented with a small printed menu that describes routine dishes in elaborate, restaurant-style prose. An ordinary lettuce leaf accompanied by a plastic sachet of dressing becomes a "seasonal salad with olive-oil vinaigrette," while a square of vacuum-packed dairy is elevated to "crackers and cheddar cheese." Although seasoned travellers know full well that their choices ultimately boil down to mediocre chicken or pasta, the mere act of reading the menu triggers a genuine ripple of excitement. Palmer suggests several psychological explanations for this phenomenon: the profound boredom of being confined to a narrow seat, the soothing predictability of a familiar routine, or perhaps even a mild lack of oxygen dulling our critical faculties.</p>
+      <p><span class="para-num">[3]</span>Beyond the menu, air travel operates under a topsy-turvy set of social rules that transform mundane occurrences into perceived luxuries. During the aperitif service, receiving a complimentary beverage and a microscopic bag of pretzels from an attendant who addresses you politely as "sir" or "madam" feels disproportionately indulgent. Even the absurd formality of a crew member asking, "Will you be dining with us?"—as if passengers had the option of strolling down the aisle to a trendy neighbourhood bistro—adds to the theatrical charm. Furthermore, airlines have pulled off the remarkable psychological trick of convincing premium passengers that eating off an actual ceramic plate constitutes high-end luxury, whereas in economy class, the meal arrives as a tightly packed "fiesta of plastic." In this parallel universe, normal temporal rules are also suspended; drinking complimentary wine at eight o'clock in the morning is not only socially acceptable, but actively encouraged, often sparking a quiet sense of envy if a seatmate is bold enough to request two miniature bottles at once.</p>
+      <p><span class="para-num">[4]</span>Once the tray table is lowered, eating in economy class becomes less about gastronomy and more about spatial problem-solving. Palmer likens the meal tray to a complex sliding-block puzzle: once the tiny plastic containers and foil lids are shifted or removed, it is virtually impossible to make them fit snugly together again. Navigating the meal requires a series of comical improvisations. A passenger might immediately drop their plastic fork into the unretrievable darkness beneath the seat, forcing them to awkwardly scoop up a single leaf of lettuce using a blunt knife and a spoon. Meanwhile, attempting to spread a minuscule pat of rock-hard butter onto an oversized bread roll becomes an unsolvable mathematical equation, and sawing through a piece of chicken with plastic cutlery progresses at the geological pace of coastal erosion.</p>
+      <p><span class="para-num">[5]</span>Yet despite these physical hurdles—and the occasional slapstick mishap, such as a neighbour accidentally launching a slice of Basque cheesecake two rows forward—the overall experience remains oddly gratifying. Because the food itself is often dry or tough, passengers rely on frequent sips of wine simply to make swallowing possible, perversely enhancing their enjoyment of the ritual. Ultimately, Palmer’s argument suggests that the appeal of airplane dining has very little to do with culinary quality. Instead, it lies in how a highly structured, slightly absurd sequence of events breaks up the monotony of a long journey. By the time the tray is cleared away and the cabin settles down for sleep, the passenger is left content, already looking forward to the next minor milestone: a light breakfast just before landing.</p>
+    </article>
+  </section>
+
+  <!-- PART 3: MULTIPLE CHOICE QUESTIONS -->
+  <section class="section">
+    <h2>Part 3: Reading Comprehension (12 Questions)</h2>
+    <p class="section-desc">Choose the best answer (A, B, C, or D) based on the text, then click <strong>Check Answers</strong> for instant feedback and explanations.</p>
+    <div id="quizContainer"></div>
+    <div class="quiz-controls">
+      <button type="button" class="btn-primary" id="checkBtn">Check Answers</button>
+      <button type="button" class="btn-secondary" id="resetBtn">Reset Quiz</button>
+      <div class="score-banner" id="scoreBanner"></div>
+    </div>
+  </section>
+
+  <!-- PART 4: DISCUSSION QUESTIONS -->
+  <section class="section">
+    <h2>Part 4: Post-Reading Discussion &amp; Reflection</h2>
+    <p class="section-desc">Discuss these questions with a partner or jot down brief notes in the boxes provided.</p>
+    <ul class="discussion-list">
+      <li class="discussion-item">
+        <div class="discussion-q">1. Do you agree with Andrew Palmer that the "ritual" of airplane dining makes up for the mediocre quality of the food? Share a memorable meal experience you have had on a flight.</div>
+        <textarea class="notes-area" placeholder="Write your thoughts or key vocabulary you want to use..."></textarea>
+      </li>
+      <li class="discussion-item">
+        <div class="discussion-q">2. The author notes that air travel creates a "parallel universe" where normal social and time rules (like drinking wine at 8:00 a.m.) are suspended. What other everyday rules seem to disappear inside airports or on airplanes?</div>
+        <textarea class="notes-area" placeholder="Write your thoughts or key vocabulary you want to use..."></textarea>
+      </li>
+      <li class="discussion-item">
+        <div class="discussion-q">3. How does creative menu language influence your choices in everyday restaurants or supermarkets? Do fancy descriptions genuinely make food taste better to you?</div>
+        <textarea class="notes-area" placeholder="Write your thoughts or key vocabulary you want to use..."></textarea>
+      </li>
+      <li class="discussion-item">
+        <div class="discussion-q">4. Many short-haul and budget airlines have eliminated complimentary meals altogether. Does removing this ritual make flying feel purely transactional, or do you prefer bringing your own food?</div>
+        <textarea class="notes-area" placeholder="Write your thoughts or key vocabulary you want to use..."></textarea>
+      </li>
+      <li class="discussion-item">
+        <div class="discussion-q">5. Why do you think structured routines—even slightly absurd ones—feel so comforting when we are bored, anxious, or lacking control over our environment?</div>
+        <textarea class="notes-area" placeholder="Write your thoughts or key vocabulary you want to use..."></textarea>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const vocabData = [
+  {
+    word: "underwhelming",
+    pos: "adjective",
+    def: "Failing to impress or make a positive impact; disappointing compared to expectations.",
+    ex: "The movie had a huge budget, but the plot was surprisingly underwhelming."
+  },
+  {
+    word: "seasoned",
+    pos: "adjective",
+    def: "Having a lot of experience in a particular activity or field.",
+    ex: "Seasoned travellers always pack an empty water bottle to fill after security."
+  },
+  {
+    word: "critical faculties",
+    pos: "noun phrase",
+    def: "The mental abilities used to judge, analyze, and evaluate information logically.",
+    ex: "Exhaustion after a long shift can temporarily dull your critical faculties."
+  },
+  {
+    word: "topsy-turvy",
+    pos: "adjective",
+    def: "Turned upside down; characterized by disorder or a reversal of normal rules.",
+    ex: "Jet lag left her sleep schedule completely topsy-turvy for three days."
+  },
+  {
+    word: "mundane",
+    pos: "adjective",
+    def: "Lacking interest or excitement; dull, ordinary, and everyday.",
+    ex: "He managed to turn the most mundane chores into an entertaining story."
+  },
+  {
+    word: "disproportionately",
+    pos: "adverb",
+    def: "To an extent that is too large or too small in comparison with something else.",
+    ex: "Passengers often feel disproportionately thrilled by a tiny bag of free snacks."
+  },
+  {
+    word: "temporal",
+    pos: "adjective",
+    def: "Relating to time, as opposed to space or eternity.",
+    ex: "Crossing multiple time zones disrupts our usual temporal rhythms."
+  },
+  {
+    word: "gastronomy",
+    pos: "noun",
+    def: "The practice, art, or science of choosing, cooking, and eating good food.",
+    ex: "Lyon is widely celebrated as the capital of French gastronomy."
+  },
+  {
+    word: "snugly",
+    pos: "adverb",
+    def: "In a close, tight, and comfortable fit with no wasted space.",
+    ex: "The nesting containers fit snugly inside the small carry-on bag."
+  },
+  {
+    word: "slapstick",
+    pos: "adjective / noun",
+    def: "Comedy based on deliberately clumsy actions and humorously embarrassing events.",
+    ex: "Dropping the tray created a moment of pure slapstick in aisle 14."
+  },
+  {
+    word: "gratifying",
+    pos: "adjective",
+    def: "Giving pleasure or satisfaction, especially when something goes well.",
+    ex: "It was deeply gratifying to finish the long project ahead of schedule."
+  },
+  {
+    word: "monotony",
+    pos: "noun",
+    def: "Lack of variety and interest; tedious repetition and routine.",
+    ex: "In-flight movies help break up the monotony of a twelve-hour flight."
+  }
+];
+
+const quizData = [
+  {
+    q: "1. What is the central paradox highlighted in the first paragraph?",
+    options: [
+      "Airlines spend vast sums on gourmet chefs, yet passengers rarely finish their meals.",
+      "Passengers eagerly look forward to airplane meals despite knowing the food itself is mediocre.",
+      "Business-class passengers complain more about food than economy-class passengers do.",
+      "Airline food tastes worse at high altitudes, yet people eat larger portions in the air."
+    ],
+    answer: 1,
+    explanation: "Paragraph 1 states that airline food is 'widely regarded as one of the least appealing aspects of modern travel, yet it consistently evokes a surprising sense of anticipation.'"
+  },
+  {
+    q: "2. Why does the author describe the printed menu as 'a study in creative marketing'?",
+    options: [
+      "It uses sophisticated culinary language to make basic, mass-produced items sound gourmet.",
+      "It advertises local restaurants available at the destination airport.",
+      "It distracts passengers from reading the airline's safety instructions.",
+      "It offers dozens of customizable options that are rarely actually in stock."
+    ],
+    answer: 0,
+    explanation: "Paragraph 2 explains how an ordinary lettuce leaf and sachet of dressing become a 'seasonal salad with olive-oil vinaigrette' through elaborate, restaurant-style prose."
+  },
+  {
+    q: "3. Which of the following is NOT mentioned by Palmer as a possible reason why passengers get excited by the menu?",
+    options: [
+      "Extreme boredom caused by sitting in a cramped space",
+      "The comforting nature of a predictable sequence of events",
+      "A slight drop in oxygen levels weakening their judgment",
+      "Genuine hunger caused by strict airport liquid restrictions"
+    ],
+    answer: 3,
+    explanation: "Paragraph 2 lists boredom, soothing predictability, and a mild lack of oxygen dulling critical faculties, but does not mention airport liquid restrictions."
+  },
+  {
+    q: "4. What is the author's tone when describing a flight attendant asking, 'Will you be dining with us?'",
+    options: [
+      "Annoyed by the unnecessary delay in service",
+      "Amused by the theatrical illusion of choice",
+      "Impressed by the airline's five-star hospitality training",
+      "Confused about whether the meal costs extra money"
+    ],
+    answer: 1,
+    explanation: "In Paragraph 3, the author jokingly notes it sounds 'as if passengers had the option of strolling down the aisle to a trendy neighbourhood bistro,' calling it 'theatrical charm.'"
+  },
+  {
+    q: "5. According to Paragraph 3, what 'remarkable psychological trick' have airlines achieved in premium cabins?",
+    options: [
+      "Persuading flyers that standard ceramic tableware feels like extravagant luxury",
+      "Convincing passengers that miniature bottles contain more wine than standard glasses",
+      "Making economy passengers believe they are receiving the same menu as first class",
+      "Encouraging passengers to skip meals in order to sleep longer"
+    ],
+    answer: 0,
+    explanation: "Paragraph 3 notes airlines have convinced premium passengers 'that eating off an actual ceramic plate constitutes high-end luxury.'"
+  },
+  {
+    q: "6. What does the phrase 'normal temporal rules are also suspended' in Paragraph 3 refer to?",
+    options: [
+      "Flights frequently crossing the International Date Line",
+      "Passengers ignoring standard mealtime conventions, such as drinking wine at 8:00 a.m.",
+      "Flight attendants serving breakfast and dinner simultaneously",
+      "Passengers losing track of how many hours remain in the flight"
+    ],
+    answer: 1,
+    explanation: "Immediately after mentioning temporal (time-related) rules, the text illustrates this by pointing out that drinking wine at 8:00 a.m. is socially acceptable and encouraged."
+  },
+  {
+    q: "7. Why does Palmer compare an economy-class meal tray to a 'sliding-block puzzle'?",
+    options: [
+      "Passengers have to assemble their own sandwiches from separate packets.",
+      "Once the tightly arranged containers are moved, they cannot easily be put back in place.",
+      "The tray table is too small to hold both a drink and a laptop at the same time.",
+      "The foil lids are difficult to peel open without spilling sauce."
+    ],
+    answer: 1,
+    explanation: "Paragraph 4 states: 'once the tiny plastic containers and foil lids are shifted or removed, it is virtually impossible to make them fit snugly together again.'"
+  },
+  {
+    q: "8. What purpose do the examples of the dropped fork, hard butter, and tough chicken serve in Paragraph 4?",
+    options: [
+      "To criticize airlines for failing to meet basic hygiene and safety standards",
+      "To urge passengers to bring their own metal cutlery from home",
+      "To humorously illustrate the physical awkwardness of eating in a confined space",
+      "To prove that vegetarian pasta is always a safer choice than chicken"
+    ],
+    answer: 2,
+    explanation: "These exaggerated, comical details ('geological pace of coastal erosion,' 'unsolvable mathematical equation') highlight the absurd physical challenges of economy dining."
+  },
+  {
+    q: "9. In Paragraph 5, why does the author say passengers drink wine 'perversely enhancing their enjoyment of the ritual'?",
+    options: [
+      "They drink wine out of frustration because the flight is delayed.",
+      "They need liquid simply to wash down dry food, which accidentally makes the meal feel more festive.",
+      "The wine is so sour that it makes the mediocre food taste better by comparison.",
+      "They drink quickly so the flight attendants will clear their trays sooner."
+    ],
+    answer: 1,
+    explanation: "Paragraph 5 explains that passengers rely on frequent sips of wine 'simply to make swallowing possible,' which ironically boosts their overall enjoyment."
+  },
+  {
+    q: "10. What does the word 'gratifying' in Paragraph 5 mean in context?",
+    options: [
+      "Exhausting and repetitive",
+      "Frightening and unpredictable",
+      "Pleasing and satisfying",
+      "Expensive and wasteful"
+    ],
+    answer: 2,
+    explanation: "'Gratifying' means giving pleasure or satisfaction—echoing the article's theme of 'strange satisfaction.'"
+  },
+  {
+    q: "11. According to the conclusion, what is the primary value of an in-flight meal?",
+    options: [
+      "Providing essential nutrition to prevent jet lag",
+      "Demonstrating the cultural cuisine of the airline's home country",
+      "Structuring time and relieving the boredom of a long flight",
+      "Giving passengers an opportunity to socialize with their neighbours"
+    ],
+    answer: 2,
+    explanation: "Paragraph 5 concludes that the appeal lies in 'how a highly structured, slightly absurd sequence of events breaks up the monotony of a long journey.'"
+  },
+  {
+    q: "12. Which of the following best describes the overall tone of the passage?",
+    options: [
+      "Indignant and accusatory toward the aviation industry",
+      "Playful, observational, and gently ironic",
+      "Strictly scientific and clinical",
+      "Nostalgic for the golden age of luxury air travel"
+    ],
+    answer: 1,
+    explanation: "Throughout the text, the author uses lighthearted hyperbole and witty observations to celebrate an everyday quirk of modern travel."
+  }
+];
+
+// Render Vocabulary Cards
+const vocabGrid = document.getElementById("vocabGrid");
+vocabData.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "flip-card";
+  card.setAttribute("tabindex", "0");
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `Flip card for ${item.word}`);
+  card.innerHTML = `
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <div class="vocab-word">${item.word}</div>
+        <div class="vocab-pos">${item.pos}</div>
+        <div class="flip-hint">Click to flip</div>
+      </div>
+      <div class="flip-card-back">
+        <div class="vocab-def"><strong>Definition:</strong> ${item.def}</div>
+        <div class="vocab-ex">"${item.ex}"</div>
+      </div>
+    </div>
+  `;
+  const toggleFlip = () => card.classList.toggle("flipped");
+  card.addEventListener("click", toggleFlip);
+  card.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleFlip();
+    }
+  });
+  vocabGrid.appendChild(card);
+});
+
+// Render Quiz Questions
+const quizContainer = document.getElementById("quizContainer");
+const letters = ["A", "B", "C", "D"];
+
+quizData.forEach((item, qIdx) => {
+  const block = document.createElement("div");
+  block.className = "question-block";
+  block.id = `q-block-${qIdx}`;
+
+  let optionsHtml = "";
+  item.options.forEach((opt, oIdx) => {
+    optionsHtml += `
+      <label class="option-label" id="opt-${qIdx}-${oIdx}">
+        <input type="radio" name="q${qIdx}" value="${oIdx}">
+        <span><strong>${letters[oIdx]}.</strong> ${opt}</span>
+      </label>
+    `;
+  });
+
+  block.innerHTML = `
+    <div class="question-title">${item.q}</div>
+    <div class="options-list">${optionsHtml}</div>
+    <div class="feedback" id="fb-${qIdx}"></div>
+  `;
+  quizContainer.appendChild(block);
+});
+
+// Check Answers Logic
+document.getElementById("checkBtn").addEventListener("click", () => {
+  let score = 0;
+  quizData.forEach((item, qIdx) => {
+    const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
+    const fb = document.getElementById(`fb-${qIdx}`);
+
+    // Clear previous styling
+    for (let i = 0; i < 4; i++) {
+      const lbl = document.getElementById(`opt-${qIdx}-${i}`);
+      lbl.classList.remove("correct-choice", "wrong-choice");
+    }
+
+    const correctLbl = document.getElementById(`opt-${qIdx}-${item.answer}`);
+    correctLbl.classList.add("correct-choice");
+
+    if (selected) {
+      const val = parseInt(selected.value, 10);
+      if (val === item.answer) {
+        score++;
+        fb.className = "feedback show correct";
+        fb.innerHTML = `<strong>Correct!</strong> ${item.explanation}`;
+      } else {
+        document.getElementById(`opt-${qIdx}-${val}`).classList.add("wrong-choice");
+        fb.className = "feedback show incorrect";
+        fb.innerHTML = `<strong>Incorrect.</strong> The correct answer is <strong>${letters[item.answer]}</strong>. ${item.explanation}`;
+      }
+    } else {
+      fb.className = "feedback show incorrect";
+      fb.innerHTML = `<strong>Unanswered.</strong> The correct answer is <strong>${letters[item.answer]}</strong>. ${item.explanation}`;
+    }
+  });
+
+  const banner = document.getElementById("scoreBanner");
+  banner.style.display = "inline-block";
+  banner.textContent = `Score: ${score} / ${quizData.length} (${Math.round((score / quizData.length) * 100)}%)`;
+});
+
+// Reset Quiz Logic
+document.getElementById("resetBtn").addEventListener("click", () => {
+  quizData.forEach((_, qIdx) => {
+    const radios = document.querySelectorAll(`input[name="q${qIdx}"]`);
+    radios.forEach(r => r.checked = false);
+    for (let i = 0; i < 4; i++) {
+      document.getElementById(`opt-${qIdx}-${i}`).classList.remove("correct-choice", "wrong-choice");
+    }
+    const fb = document.getElementById(`fb-${qIdx}`);
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  });
+  const banner = document.getElementById("scoreBanner");
+  banner.style.display = "none";
+  banner.textContent = "";
+});
+</script>
+
+</body>
+</html>
