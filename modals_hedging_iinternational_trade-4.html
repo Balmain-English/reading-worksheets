@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modals & Hedging in Business, Finance & International Trade</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Semantic Badge & Highlight Styles */
+    .badge-prob {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .badge-crit {
+      background-color: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+    .badge-caut {
+      background-color: #F0FDFA;
+      color: #0F766E;
+      border: 1px solid #99F6E4;
+    }
+
+    /* Memo Annotated Highlights */
+    .memo-highlight {
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .highlights-active .hl-prob {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border-bottom: 2px solid #3B82F6;
+    }
+    .highlights-active .hl-crit {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border-bottom: 2px solid #D97706;
+    }
+    .highlights-active .hl-caut {
+      background-color: #CCFBF1;
+      color: #115E59;
+      border-bottom: 2px solid #0D9488;
+    }
+    .highlights-active .memo-highlight:hover {
+      filter: brightness(0.95);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .highlights-off .memo-highlight {
+      background-color: transparent;
+      color: inherit;
+      font-weight: inherit;
+      border-bottom: 1px dashed #CBD5E1;
+      padding: 0;
+    }
+    .memo-highlight.active-selected {
+      outline: 2px solid #0F172A;
+      outline-offset: 1px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-navy-900">
+
+  <!-- TOP EXECUTIVE HEADER BAR -->
+  <header class="bg-navy-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Domain Tag -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-300 bg-blue-950/80 border border-blue-800/70 px-2 py-0.5 rounded">
+                Executive English • Finance, IT & Trade Compliance
+              </span>
+              <span class="text-xs font-medium text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-700">
+                Estimated Time: 50–60 Minutes
+              </span>
+            </div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white mt-1">
+              Modals & Hedging in Business, Finance & International Trade
+            </h1>
+          </div>
+        </div>
+
+        <!-- Self-Paced Study Timer -->
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-800/80 border border-slate-700/80 rounded-lg px-3.5 py-2">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span class="text-xs text-slate-400 font-medium hidden sm:inline">Study Timer:</span>
+            <span id="timer-display" class="font-mono text-sm font-semibold text-white tracking-wider">00:00</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-2.5 py-1 text-xs font-semibold rounded bg-blue-600 hover:bg-blue-500 text-white transition">
+              Start
+            </button>
+            <button onclick="resetTimer()" class="px-2.5 py-1 text-xs font-medium rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEPPER NAVIGATION TABS -->
+    <nav aria-label="Module Sections" class="bg-slate-800/60 border-t border-slate-700/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-1 py-1.5" id="step-nav-container">
+          <button onclick="goToStep(1)" id="tab-btn-1" class="step-tab flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left transition border border-transparent">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wider opacity-80">Step 1 • 12 mins</div>
+              <div class="text-xs sm:text-sm font-semibold truncate">Study Guide: Categories</div>
+            </div>
+            <span id="tab-status-1" class="w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0"></span>
+          </button>
+
+          <button onclick="goToStep(2)" id="tab-btn-2" class="step-tab flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left transition border border-transparent">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wider opacity-80">Step 2 • 12 mins</div>
+              <div class="text-xs sm:text-sm font-semibold truncate">Matching & Classification</div>
+            </div>
+            <span id="tab-status-2" class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
+          </button>
+
+          <button onclick="goToStep(3)" id="tab-btn-3" class="step-tab flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left transition border border-transparent">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wider opacity-80">Step 3 • 15 mins</div>
+              <div class="text-xs sm:text-sm font-semibold truncate">Source Memo & Gap-Fill</div>
+            </div>
+            <span id="tab-status-3" class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
+          </button>
+
+          <button onclick="goToStep(4)" id="tab-btn-4" class="step-tab flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left transition border border-transparent">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wider opacity-80">Step 4 • 15–20 mins</div>
+              <div class="text-xs sm:text-sm font-semibold truncate">Comprehension & Tone</div>
+            </div>
+            <span id="tab-status-4" class="w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- STEP 1: STUDY GUIDE — PRAGMATIC CATEGORIES                            -->
+    <!-- ===================================================================== -->
+    <section id="step-1" class="step-section space-y-6">
+      <!-- Intro Banner -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+              <span>Section 1 of 4</span>
+              <span>•</span>
+              <span>Reference & Pragmatic Framework (12 mins)</span>
+            </div>
+            <h2 class="text-2xl font-bold text-navy-900 tracking-tight">
+              Diplomatic Precision in High-Stakes Corporate Writing
+            </h2>
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+              In corporate finance, IT cutover audits, and cross-border trade compliance, direct, unhedged assertions carry significant legal, financial, and interpersonal risk. Professionals rely on <strong class="text-navy-900">modal verbs</strong> (<em>may, might, could, would, should, ought to</em>) and <strong class="text-navy-900">hedging adverbs</strong> (<em>presumably, ostensibly, conceivably, roughly, tentatively</em>) to accomplish three strategic goals:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+              <div class="p-3.5 rounded-lg bg-blue-50/70 border border-blue-200/80">
+                <div class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">1. Probability & Epistemic Uncertainty</div>
+                <p class="text-xs text-slate-700 leading-relaxed">Quantifying financial and operational risks based on preliminary audits without making unverified guarantees.</p>
+              </div>
+              <div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200/80">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">2. Veiled Criticism & Accountability</div>
+                <p class="text-xs text-slate-700 leading-relaxed">Exposing faulty assumptions, governance lapses, or overly optimistic accounting without triggering defensiveness.</p>
+              </div>
+              <div class="p-3.5 rounded-lg bg-teal-50/70 border border-teal-200/80">
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">3. Polite Caution & Recommendations</div>
+                <p class="text-xs text-slate-700 leading-relaxed">Framing urgent compliance warnings and strategic safeguards to senior executives with institutional deference.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stacked Hedging Callout Box -->
+          <div class="lg:w-96 shrink-0 bg-navy-900 text-white rounded-xl p-5 border border-slate-800 shadow-sm">
+            <div class="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              Executive Technique: Stacked Hedging
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+              Notice how audit writers frequently pair a <strong class="text-white">modal verb</strong> with a <strong class="text-white">hedging adverb</strong> to calibrate exact diplomatic distance:
+            </p>
+            <ul class="space-y-2 text-xs">
+              <li class="bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2">
+                <span class="font-semibold text-blue-300">could conceivably</span> — stretches probability to severe regulatory outcomes
+              </li>
+              <li class="bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2">
+                <span class="font-semibold text-amber-300">would ostensibly</span> — signals polite skepticism toward an accounting label
+              </li>
+              <li class="bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2">
+                <span class="font-semibold text-teal-300">would perhaps</span> — softens a warning against premature legal action
+              </li>
+              <li class="bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2">
+                <span class="font-semibold text-amber-300">should probably</span> — softens a corrective governance requirement
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Controls -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-navy-900">Reference Taxonomy (19 Key Expressions from the Audit Memo)</h3>
+            <p class="text-xs text-slate-500">Filter by pragmatic category to study how each modal or adverb operates in context.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="study-filter-buttons">
+            <button onclick="filterStudyCards('all')" data-filter="all" class="study-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white transition">
+              All Categories (19)
+            </button>
+            <button onclick="filterStudyCards('probability')" data-filter="probability" class="study-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
+              1. Probability (7)
+            </button>
+            <button onclick="filterStudyCards('criticism')" data-filter="criticism" class="study-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+              2. Veiled Criticism (4)
+            </button>
+            <button onclick="filterStudyCards('caution')" data-filter="caution" class="study-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition">
+              3. Polite Caution (8)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reference Cards Container -->
+      <div id="study-cards-container" class="space-y-6"></div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+        <div class="text-xs text-slate-500">
+          Tip: Review all 19 expressions before advancing to the matching drills.
+        </div>
+        <button onclick="goToStep(2)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition">
+          <span>Next Section: Matching Exercise</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STEP 2: MATCHING EXERCISE — EXPRESSION & FUNCTION                     -->
+    <!-- ===================================================================== -->
+    <section id="step-2" class="step-section hidden space-y-8">
+      <!-- Header Card -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-2">
+              <span>Section 2 of 4</span>
+              <span>•</span>
+              <span>Pragmatic Discrimination Drills (12 mins)</span>
+            </div>
+            <h2 class="text-2xl font-bold text-navy-900 tracking-tight">Matching Expressions to Pragmatic Functions</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Complete both Part 2A (10 precision function matches) and Part 2B (9 category classifications) to test your command of diplomatic nuance.
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-right shrink-0">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Section 2 Score</div>
+            <div id="step2-total-score" class="text-xl font-bold text-navy-900 mt-0.5">— / 19</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2A: CLICK-TO-MATCH BOARD -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-navy-900">Part 2A: Click-to-Match Expression & Pragmatic Function (10 Pairs)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              <strong>How to match:</strong> Click an <span class="text-blue-700 font-semibold">Expression Card</span> on the left, then click its corresponding <span class="text-navy-900 font-semibold">Pragmatic Function</span> on the right. Click a paired item again to unlink it.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="part2a-status-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
+              0 / 10 Paired
+            </span>
+          </div>
+        </div>
+
+        <!-- Two-Column Matching Board -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="matching-board">
+          <!-- Left Column: Expressions -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">1. Hedged Memo Excerpts</div>
+            <div id="match-left-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Right Column: Pragmatic Functions -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">2. Pragmatic Functions</div>
+            <div id="match-right-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Part 2A Controls & Feedback -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="checkPart2A()" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+              Check Part 2A Answers
+            </button>
+            <button onclick="togglePart2AExplanations()" id="btn-2a-explain" class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs sm:text-sm font-semibold transition">
+              Show Answer Key & Explanations
+            </button>
+            <button onclick="resetPart2A()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition">
+              Reset Pairs
+            </button>
+          </div>
+          <div id="part2a-feedback" class="text-sm font-semibold text-slate-700"></div>
+        </div>
+
+        <!-- Part 2A Answer Key Drawer -->
+        <div id="part2a-key-drawer" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-navy-900">Part 2A Complete Answer Key</div>
+          <div id="part2a-key-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- PART 2B: QUICK-CLASSIFY MATRIX -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-lg font-bold text-navy-900">Part 2B: Quick-Classify Pragmatic Matrix (9 Items)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Assign each nuanced phrase from the audit memo to its primary rhetorical category: <strong>Probability</strong>, <strong>Veiled Criticism</strong>, or <strong>Polite Caution</strong>.
+          </p>
+        </div>
+
+        <div id="classify-matrix-container" class="space-y-3"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="checkPart2B()" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+              Check Part 2B Classifications
+            </button>
+            <button onclick="resetPart2B()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition">
+              Reset Matrix
+            </button>
+          </div>
+          <div id="part2b-feedback" class="text-sm font-semibold text-slate-700"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+        <button onclick="goToStep(1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Previous Section</span>
+        </button>
+        <button onclick="goToStep(3)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition">
+          <span>Next Section: Source Memo & Gap-Fill</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STEP 3: THE INITIAL TEXT — INTERACTIVE READER & CLOZE GAP-FILL        -->
+    <!-- ===================================================================== -->
+    <section id="step-3" class="step-section hidden space-y-6">
+      <!-- Mode Switcher & Toolbar -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-2">
+              <span>Section 3 of 4</span>
+              <span>•</span>
+              <span>Close Reading & Contextual Practice (15 mins)</span>
+            </div>
+            <h2 class="text-2xl font-bold text-navy-900 tracking-tight">Executive Audit Memorandum</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Switch between the <strong>Annotated Study Reader</strong> (click any highlighted expression to inspect its pragmatic force) and <strong>Cloze Practice Mode</strong> (12 contextual blanks).
+            </p>
+          </div>
+
+          <!-- Mode Toggle Buttons -->
+          <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200 shrink-0">
+            <button id="mode-reader-btn" onclick="setMemoMode('reader')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm transition">
+              Annotated Study Reader
+            </button>
+            <button id="mode-cloze-btn" onclick="setMemoMode('cloze')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-navy-900 transition">
+              Cloze Practice Mode (12 Blanks)
+            </button>
+          </div>
+        </div>
+
+        <!-- Reader Controls (Visible in Reader Mode) -->
+        <div id="reader-toolbar" class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-semibold text-slate-600 mr-1">Color Legend:</span>
+            <span class="badge-prob px-2.5 py-0.5 rounded font-semibold">Probability</span>
+            <span class="badge-crit px-2.5 py-0.5 rounded font-semibold">Veiled Criticism</span>
+            <span class="badge-caut px-2.5 py-0.5 rounded font-semibold">Polite Caution</span>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="toggle-highlights-checkbox" checked onchange="toggleMemoHighlights()" class="w-4 h-4 rounded border-slate-300 text-navy-900 focus:ring-navy-900" />
+            <span class="text-xs font-semibold text-slate-700">Show Color-Coded Highlights</span>
+          </label>
+        </div>
+
+        <!-- Cloze Controls (Visible in Cloze Mode) -->
+        <div id="cloze-toolbar" class="hidden mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-slate-600">
+            Select the most diplomatically appropriate modal or hedging expression for each of the <strong>12 numbered blanks</strong> in the memorandum.
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="checkClozeAnswers()" class="px-4 py-1.5 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-xs font-semibold transition shadow-sm">
+              Check Cloze Answers
+            </button>
+            <button onclick="resetClozeAnswers()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium transition">
+              Reset Blanks
+            </button>
+            <span id="cloze-score-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
+              Score: — / 12
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TWO-COLUMN WORKSPACE: DOCUMENT + INSPECTOR DRAWER -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Executive Document Sheet (8 cols on lg) -->
+        <article class="lg:col-span-8 bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-10">
+          <!-- Memo Header Block -->
+          <div class="border-b-2 border-navy-900 pb-5 mb-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold tracking-[0.2em] uppercase text-slate-500">Confidential • Internal Audit</span>
+              <span class="text-xs font-mono text-slate-400">REF: AUD-Q4-2026-ERP</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-serif font-semibold text-navy-900 tracking-tight mb-4">MEMORANDUM</h3>
+            <dl class="grid grid-cols-1 sm:grid-cols-[90px_1fr] gap-y-1.5 text-xs sm:text-sm">
+              <dt class="font-bold text-slate-500 uppercase tracking-wider">To:</dt>
+              <dd class="font-semibold text-navy-900">Executive Steering Committee</dd>
+              <dt class="font-bold text-slate-500 uppercase tracking-wider">From:</dt>
+              <dd class="text-slate-800">Office of Financial Risk &amp; Operations Audit</dd>
+              <dt class="font-bold text-slate-500 uppercase tracking-wider">Date:</dt>
+              <dd class="text-slate-800">October 14, 2026</dd>
+              <dt class="font-bold text-slate-500 uppercase tracking-wider">Subject:</dt>
+              <dd class="font-semibold text-navy-900">Preliminary Assessment of Q4 ERP Migration, Customs Compliance, and Working Capital Exposure</dd>
+            </dl>
+          </div>
+
+          <!-- Dynamic Memo Body (Switches between Reader HTML and Cloze HTML) -->
+          <div id="memo-reader-body" class="highlights-active space-y-6 text-slate-800 leading-relaxed text-[15px]"></div>
+          <div id="memo-cloze-body" class="hidden space-y-6 text-slate-800 leading-loose text-[15px]"></div>
+        </article>
+
+        <!-- Sticky Inspector Drawer (4 cols on lg) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-32 space-y-4">
+          <div id="inspector-card" class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                Pragmatic Inspector
+              </span>
+              <span id="inspector-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                Select a phrase
+              </span>
+            </div>
+
+            <div id="inspector-content" class="space-y-4">
+              <div class="text-center py-8 px-3 bg-slate-50 rounded-lg border border-dashed border-slate-300">
+                <p class="text-sm font-semibold text-slate-700 mb-1">Click any highlighted modal or hedge in the memo</p>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                  Inspect its pragmatic category, strategic effect in context, and how a blunt, unhedged version would sound to executives.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cloze Rationale Box (Shown after checking cloze) -->
+          <div id="cloze-rationale-card" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-100 pb-2">
+              Cloze Answer Rationales
+            </div>
+            <div id="cloze-rationale-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1 text-xs"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+        <button onclick="goToStep(2)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Previous Section</span>
+        </button>
+        <button onclick="goToStep(4)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition">
+          <span>Next Section: Comprehension & Tone Analysis</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STEP 4: COMPREHENSION & TONE ANALYSIS QUESTIONS                       -->
+    <!-- ===================================================================== -->
+    <section id="step-4" class="step-section hidden space-y-8">
+      <!-- Header Card -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-2">
+              <span>Section 4 of 4</span>
+              <span>•</span>
+              <span>Analytical Reading & Executive Rewriting (15–20 mins)</span>
+            </div>
+            <h2 class="text-2xl font-bold text-navy-900 tracking-tight">Comprehension & Tone Analysis</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Evaluate both the financial/operational substance of the audit memo (Part 4A) and practice rewriting blunt corporate prose into calibrated executive register (Part 4B).
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-right shrink-0">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Part 4A Score</div>
+            <div id="step4-mcq-score" class="text-xl font-bold text-navy-900 mt-0.5">— / 8</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 4A: 8 MULTIPLE-CHOICE QUESTIONS -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-lg font-bold text-navy-900">Part 4A: Comprehension & Rhetorical Tone Analysis (8 Questions)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Select the best answer for each question, then click <strong>Check Part 4A Answers</strong> to review detailed analytical rationales.
+          </p>
+        </div>
+
+        <div id="mcq-container" class="space-y-6"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="checkPart4A()" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+              Check Part 4A Answers
+            </button>
+            <button onclick="resetPart4A()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition">
+              Reset Questions
+            </button>
+          </div>
+          <div id="part4a-feedback" class="text-sm font-semibold text-slate-700"></div>
+        </div>
+      </div>
+
+      <!-- PART 4B: 4 APPLIED TONE-REWRITING & EXECUTIVE ANALYSIS PROMPTS -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-lg font-bold text-navy-900">Part 4B: Applied Tone-Rewriting & Executive Subtext Tasks (4 Tasks)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Draft your own diplomatic revision or analysis in each text box, then click <strong>Reveal Model Response &amp; Key Hedging Devices</strong> to compare your work.
+          </p>
+        </div>
+
+        <div id="rewriting-tasks-container" class="space-y-6"></div>
+      </div>
+
+      <!-- MODULE COMPLETION SUMMARY CARD -->
+      <div class="bg-navy-900 text-white rounded-xl border border-slate-800 shadow-md p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950 border border-blue-800 text-blue-300 text-xs font-semibold">
+              Module Progress &amp; Performance Summary
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight">Executive Assessment Scorecard</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Your interactive scores update automatically as you complete each section. Revisit any tab above to refine your mastery of epistemic modals, veiled critique, and polite caution.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Part 2A Match</div>
+              <div id="summary-2a" class="text-lg font-bold text-white mt-1">— / 10</div>
+            </div>
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Part 2B Matrix</div>
+              <div id="summary-2b" class="text-lg font-bold text-white mt-1">— / 9</div>
+            </div>
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Step 3 Cloze</div>
+              <div id="summary-3" class="text-lg font-bold text-white mt-1">— / 12</div>
+            </div>
+            <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-center">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Part 4A MCQs</div>
+              <div id="summary-4a" class="text-lg font-bold text-white mt-1">— / 8</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+        <button onclick="goToStep(3)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Previous Section</span>
+        </button>
+        <button onclick="goToStep(1)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-sm transition">
+          <span>Return to Study Guide (Step 1)</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Executive Business English Module • Modals &amp; Hedging in Finance, IT &amp; Trade Compliance</span>
+      <span>Self-Paced Learning • Session Progress Stored Locally in Memory</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION DATA & INTERACTIVE LOGIC                                    -->
+  <!-- ======================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. STUDY GUIDE DATA (19 ITEMS ACROSS 3 CATEGORIES)
+    // -------------------------------------------------------------------------
+    const studyItems = [
+      // Category 1: Probability & Epistemic Uncertainty
+      {
+        id: 1,
+        category: 'probability',
+        categoryLabel: '1. Probability & Epistemic Uncertainty',
+        expression: 'may',
+        excerpts: [
+          '"...platform <strong>may</strong> present greater short-term financial exposure..."',
+          '"...movements... <strong>may</strong> erode net operating income..."'
+        ],
+        functionText: 'Signals a realistic, non-trivial risk based on current evidence without stating it as a certainty.'
+      },
+      {
+        id: 2,
+        category: 'probability',
+        categoryLabel: '1. Probability & Epistemic Uncertainty',
+        expression: 'might',
+        excerpts: [
+          '"...generation <strong>might</strong> experience latency..."',
+          '"...subassemblies <strong>might</strong> have been misclassified..."'
+        ],
+        functionText: 'Expresses a lower or more tentative degree of likelihood while preliminary audits and stress tests are still underway.'
+      },
+      {
+        id: 3,
+        category: 'probability',
+        categoryLabel: '1. Probability & Epistemic Uncertainty',
+        expression: 'could / could conceivably',
+        excerpts: [
+          '"...bottleneck... <strong>could</strong> trigger substantial demurrage fees..."',
+          '"...company <strong>could conceivably</strong> face retroactive duty assessments..."'
+        ],
+        functionText: 'Introduces plausible worst-case scenarios; adding the hedging adverb "conceivably" stretches the scope to include severe regulatory outcomes.'
+      },
+      {
+        id: 4,
+        category: 'probability',
+        categoryLabel: '1. Probability & Epistemic Uncertainty',
+        expression: 'would not necessarily',
+        excerpts: [
+          '"...a brief transitional slowdown <strong>would not necessarily</strong> jeopardize annual revenue targets..."'
+        ],
+        functionText: 'Tempers alarmism by conceding that a minor delay does not automatically cause strategic failure.'
+      },
+      {
+        id: 5,
+        category: 'probability',
+        categoryLabel: '1. Probability & Epistemic Uncertainty',
+        expression: 'would (hypothetical) + inevitably',
+        excerpts: [
+          '"...doing so <strong>would inevitably</strong> tie up working capital..."',
+          '"...deployment... <strong>would</strong> allow technical teams to resolve..."'
+        ],
+        functionText: 'Projects logical downstream consequences under conditional scenarios, paired with "inevitably" or "will inevitably" to mark unavoidable trade-offs.'
+      },
+      {
+        id: 6,
+        category: 'probability',
+        categoryLabel: '1. Probability & Epistemic Uncertainty',
+        expression: 'roughly / approximately',
+        excerpts: [
+          '"...<strong>roughly</strong> fourteen percent..."',
+          '"...<strong>approximately</strong> €4.2 million..."',
+          '"...reserve of <strong>roughly</strong> €650,000..."'
+        ],
+        functionText: 'Hedging adverbs that protect the author from precision liability when citing preliminary audit figures or financial estimates.'
+      },
+      {
+        id: 7,
+        category: 'probability',
+        categoryLabel: '1. Probability & Epistemic Uncertainty',
+        expression: 'tentatively / broadly',
+        excerpts: [
+          '"...teams have <strong>tentatively</strong> modeled a baseline scenario..."',
+          '"...margins remained <strong>broadly</strong> resilient..."'
+        ],
+        functionText: 'Signals that financial models are provisional and that positive performance metrics have minor exceptions.'
+      },
+
+      // Category 2: Veiled Criticism & Diplomatic Accountability
+      {
+        id: 8,
+        category: 'criticism',
+        categoryLabel: '2. Veiled Criticism & Diplomatic Accountability',
+        expression: 'presumably',
+        excerpts: [
+          '"...departmental leads <strong>presumably</strong> assumed that the software’s built-in compliance engine would automatically reconcile..."'
+        ],
+        functionText: 'Politely flags an unverified, faulty assumption made during procurement without directly accusing department leads of negligence.'
+      },
+      {
+        id: 9,
+        category: 'criticism',
+        categoryLabel: '2. Veiled Criticism & Diplomatic Accountability',
+        expression: 'One might argue ... would have',
+        excerpts: [
+          '"<strong>One might argue</strong> that earlier cross-departmental consultation... <strong>would have</strong> prevented this ambiguity..."'
+        ],
+        functionText: 'Uses an impersonal subject ("One") plus a counterfactual modal to highlight a past coordination failure without naming responsible managers.'
+      },
+      {
+        id: 10,
+        category: 'criticism',
+        categoryLabel: '2. Veiled Criticism & Diplomatic Accountability',
+        expression: 'would ostensibly',
+        excerpts: [
+          '"While such a deferral <strong>would ostensibly</strong> represent a timing variance rather than a permanent loss..."'
+        ],
+        functionText: 'The adverb "ostensibly" casts polite skepticism on an overly comforting accounting label, signaling that the delay still threatens loan covenants.'
+      },
+      {
+        id: 11,
+        category: 'criticism',
+        categoryLabel: '2. Veiled Criticism & Diplomatic Accountability',
+        expression: 'should probably',
+        excerpts: [
+          '"...future stage-gate approvals <strong>should probably</strong> require documented sign-off from both finance and logistics directors."'
+        ],
+        functionText: 'Pairing a directive modal ("should") with a softening adverb ("probably") implies that past approvals lacked proper financial oversight without sounding accusatory.'
+      },
+
+      // Category 3: Polite Caution & Softened Recommendations
+      {
+        id: 12,
+        category: 'caution',
+        categoryLabel: '3. Polite Caution & Softened Recommendations',
+        expression: 'may wish to',
+        excerpts: [
+          '"...the Steering Committee <strong>may wish to</strong> adopt a phased rollout strategy..."'
+        ],
+        functionText: 'A classic deferential executive formula that presents a strong strategic recommendation as an optional choice for decision-makers.'
+      },
+      {
+        id: 13,
+        category: 'caution',
+        categoryLabel: '3. Polite Caution & Softened Recommendations',
+        expression: 'might consider',
+        excerpts: [
+          '"...treasury leadership <strong>might consider</strong> negotiating a temporary covenant waiver..."'
+        ],
+        functionText: 'Double-hedges a sensitive financial recommendation ("might" + "consider") to avoid overstepping into treasury\'s authority.'
+      },
+      {
+        id: 14,
+        category: 'caution',
+        categoryLabel: '3. Polite Caution & Softened Recommendations',
+        expression: 'ought to',
+        excerpts: [
+          '"...regional warehouses <strong>ought to</strong> maintain a higher safety-stock buffer..."',
+          '"...legal counsel <strong>ought to</strong> review our service-level agreements..."'
+        ],
+        functionText: 'Conveys strong professional advisability and duty while sounding less authoritarian than "must" or "have to".'
+      },
+      {
+        id: 15,
+        category: 'caution',
+        categoryLabel: '3. Polite Caution & Softened Recommendations',
+        expression: 'should (advisory)',
+        excerpts: [
+          '"...management <strong>should</strong> prioritize a manual verification..."',
+          '"...controllers <strong>should</strong> establish a contingency reserve..."'
+        ],
+        functionText: 'Delivers clear operational recommendations with measured institutional authority rather than blunt command language.'
+      },
+      {
+        id: 16,
+        category: 'caution',
+        categoryLabel: '3. Polite Caution & Softened Recommendations',
+        expression: 'Should (inverted conditional)',
+        excerpts: [
+          '"<strong>Should</strong> customs authorities interpret these discrepancies as systemic negligence..."'
+        ],
+        functionText: 'Replaces "If" with fronted "Should" to frame a serious compliance warning in formal, understated diplomatic register.'
+      },
+      {
+        id: 17,
+        category: 'caution',
+        categoryLabel: '3. Polite Caution & Softened Recommendations',
+        expression: 'would perhaps',
+        excerpts: [
+          '"It <strong>would perhaps</strong> be premature to invoke formal breach-of-contract remedies..."'
+        ],
+        functionText: 'Combines a hypothetical modal with "perhaps" to caution stakeholders against an aggressive legal move without sounding dismissive.'
+      },
+      {
+        id: 18,
+        category: 'caution',
+        categoryLabel: '3. Polite Caution & Softened Recommendations',
+        expression: 'might (cautionary)',
+        excerpts: [
+          '"...as doing so <strong>might</strong> alienate key engineering personnel..."'
+        ],
+        functionText: 'Warns of a delicate interpersonal risk during a critical deployment window.'
+      },
+      {
+        id: 19,
+        category: 'caution',
+        categoryLabel: '3. Polite Caution & Softened Recommendations',
+        expression: 'Admittedly',
+        excerpts: [
+          '"<strong>Admittedly</strong>, a brief transitional slowdown would not necessarily jeopardize..."'
+        ],
+        functionText: 'Concedes a reassuring point upfront so the subsequent warning carries greater credibility and balance.'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. STEP 2 DATA: MATCHING (10 PAIRS) & CLASSIFICATION MATRIX (9 ITEMS)
+    // -------------------------------------------------------------------------
+    const part2APairs = [
+      {
+        id: 1,
+        expression: '“departmental leads presumably assumed...”',
+        functionText: 'Politely flags an unverified, faulty assumption during procurement without directly accusing managers of negligence.'
+      },
+      {
+        id: 2,
+        expression: '“the Steering Committee may wish to adopt...”',
+        functionText: 'Presents a strong strategic recommendation as a deferential, optional choice for senior decision-makers.'
+      },
+      {
+        id: 3,
+        expression: '“would ostensibly represent a timing variance...”',
+        functionText: 'Casts polite skepticism on an overly comforting accounting label that still threatens loan covenants.'
+      },
+      {
+        id: 4,
+        expression: '“could conceivably face retroactive duty assessments...”',
+        functionText: 'Stretches a scenario to include plausible worst-case regulatory penalties without claiming certainty.'
+      },
+      {
+        id: 5,
+        expression: '“One might argue that earlier consultation... would have prevented...”',
+        functionText: 'Uses an impersonal subject and counterfactual modal to critique a past coordination failure without naming individuals.'
+      },
+      {
+        id: 6,
+        expression: '“treasury leadership might consider negotiating...”',
+        functionText: 'Double-hedges a sensitive financial action to avoid overstepping into another department\'s authority.'
+      },
+      {
+        id: 7,
+        expression: '“Should customs authorities interpret these discrepancies...”',
+        functionText: 'Uses an inverted conditional in formal register to introduce a serious compliance warning.'
+      },
+      {
+        id: 8,
+        expression: '“It would perhaps be premature to invoke...”',
+        functionText: 'Combines a hypothetical modal and softening adverb to advise against an aggressive legal step.'
+      },
+      {
+        id: 9,
+        expression: '“teams have tentatively modeled a baseline scenario...”',
+        functionText: 'Indicates that financial projections are provisional and subject to revision.'
+      },
+      {
+        id: 10,
+        expression: '“future approvals should probably require documented sign-off...”',
+        functionText: 'Softens a corrective rule change while implying past governance lacked sufficient oversight.'
+      }
+    ];
+
+    // Pre-shuffled order for Right Column in Part 2A
+    const part2ARightOrder = [4, 7, 1, 9, 2, 10, 3, 6, 8, 5];
+
+    const part2BItems = [
+      {
+        id: 'b1',
+        phrase: '“...a contingency reserve of roughly €650,000...”',
+        answer: 'probability',
+        rationale: 'Approximator adverb ("roughly") hedges numerical precision on a preliminary financial estimate.'
+      },
+      {
+        id: 'b2',
+        phrase: '“Admittedly, a brief transitional slowdown would not necessarily jeopardize...”',
+        answer: 'caution',
+        rationale: 'Concessive adverb ("Admittedly") establishes balanced, cautious credibility before introducing a serious port bottleneck warning.'
+      },
+      {
+        id: 'b3',
+        phrase: '“...legal counsel ought to review our service-level agreements...”',
+        answer: 'caution',
+        rationale: '"Ought to" conveys strong professional advisability while avoiding authoritarian command language.'
+      },
+      {
+        id: 'b4',
+        phrase: '“...electronic subassemblies might have been misclassified...”',
+        answer: 'probability',
+        rationale: 'Epistemic past modal ("might have been") indicates tentative likelihood based on preliminary audit sampling.'
+      },
+      {
+        id: 'b5',
+        phrase: '“...would not necessarily jeopardize annual revenue targets...”',
+        answer: 'probability',
+        rationale: 'Calibrates risk probability by ruling out an automatic worst-case revenue impact.'
+      },
+      {
+        id: 'b6',
+        phrase: '“...future stage-gate approvals should probably require documented sign-off...”',
+        answer: 'criticism',
+        rationale: 'Stacked hedge ("should probably") diplomatically implies past approvals lacked proper financial sign-off.'
+      },
+      {
+        id: 'b7',
+        phrase: '“It would perhaps be premature to invoke formal breach-of-contract remedies...”',
+        answer: 'caution',
+        rationale: 'Pairs a hypothetical modal with "perhaps" to caution against an aggressive legal escalation.'
+      },
+      {
+        id: 'b8',
+        phrase: '“...third-quarter gross margins remained broadly resilient...”',
+        answer: 'probability',
+        rationale: 'Hedging adverb ("broadly") qualifies a financial generalization so minor exceptions are accounted for.'
+      },
+      {
+        id: 'b9',
+        phrase: '“...departmental leads presumably assumed that the compliance engine would reconcile...”',
+        answer: 'criticism',
+        rationale: '"Presumably" subtly exposes an unverified procurement assumption without directly blaming managers.'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 3. STEP 3 DATA: ANNOTATED MEMO & CLOZE ITEMS (12 BLANKS)
+    // -------------------------------------------------------------------------
+    const memoAnnotations = {
+      'may-1': {
+        phrase: 'may present',
+        cat: 'probability',
+        catLabel: 'Probability & Epistemic Uncertainty',
+        effect: 'Signals a realistic, evidence-backed financial risk from the November ERP cutover without declaring a crisis as certain.',
+        blunt: '“...will definitely cause severe financial losses...” — Overstates preliminary findings and exposes the audit team if mitigation succeeds.'
+      },
+      'might-1': {
+        phrase: 'might experience',
+        cat: 'probability',
+        catLabel: 'Probability & Epistemic Uncertainty',
+        effect: 'Reflects tentative technical likelihood derived from stress tests rather than live production failure.',
+        blunt: '“...is guaranteed to crash under peak volume.” — Technically imprecise and overly alarmist.'
+      },
+      'admittedly-1': {
+        phrase: 'Admittedly, ... would not necessarily',
+        cat: 'caution',
+        catLabel: 'Polite Caution & Balanced Framing',
+        effect: 'Concedes a reassuring baseline point upfront so executives take the subsequent 48-hour demurrage warning seriously.',
+        blunt: '“Even if annual targets survive, a port bottleneck will ruin manufacturing.” — Sounds confrontational and dismissive of existing safeguards.'
+      },
+      'could-1': {
+        phrase: 'could trigger',
+        cat: 'probability',
+        catLabel: 'Probability & Epistemic Uncertainty',
+        effect: 'Maps a plausible operational chain reaction (port bottleneck → demurrage fees → factory delays).',
+        blunt: '“...will inevitably trigger massive fines...” — Treats a conditional risk as an unavoidable outcome.'
+      },
+      'ought-1': {
+        phrase: 'ought to maintain ... would inevitably',
+        cat: 'caution',
+        catLabel: 'Polite Caution & Trade-Off Framing',
+        effect: 'Recommends a protective inventory buffer while candidly acknowledging the unavoidable working-capital trade-off.',
+        blunt: '“Warehouses must hoard stock, even though it wastes cash.” — Blunt directive that ignores treasury constraints.'
+      },
+      'presumably-1': {
+        phrase: 'presumably assumed',
+        cat: 'criticism',
+        catLabel: 'Veiled Criticism & Diplomatic Accountability',
+        effect: 'Identifies a critical procurement oversight (unverified software assumptions) without naming or attacking department heads.',
+        blunt: '“Departmental leads carelessly failed to check whether the software worked.” — Hostile accusation that triggers interdepartmental defensiveness.'
+      },
+      'roughly-1': {
+        phrase: 'roughly fourteen percent ... might have been',
+        cat: 'probability',
+        catLabel: 'Probability & Approximator Hedging',
+        effect: 'Protects the auditor from exact-figure liability while pilot audits are still being validated.',
+        blunt: '“Exactly 14% of electronics were illegally misclassified.” — Premature legal and statistical certainty.'
+      },
+      'should-inv': {
+        phrase: 'Should customs authorities interpret ... could conceivably',
+        cat: 'caution',
+        catLabel: 'Polite Caution & Formal Register',
+        effect: 'Fronted "Should" elevates diplomatic formality; "could conceivably" introduces worst-case retroactive duty penalties without panic.',
+        blunt: '“If customs catches this, we will get hit with retroactive duties.” — Informal and alarmist.'
+      },
+      'one-might': {
+        phrase: 'One might argue ... would have prevented',
+        cat: 'criticism',
+        catLabel: 'Veiled Criticism & Impersonal Framing',
+        effect: 'Uses an impersonal pronoun ("One") and counterfactual modal to critique siloed IT/trade planning without pointing fingers.',
+        blunt: '“IT and trade compliance refused to collaborate, which caused this mess.” — Directly assigns personal blame.'
+      },
+      'should-1': {
+        phrase: 'management should prioritize',
+        cat: 'caution',
+        catLabel: 'Polite Caution & Institutional Authority',
+        effect: 'Delivers a clear operational action item with measured audit authority.',
+        blunt: '“Management has to stop everything and check every bill of lading.” — Overly authoritarian.'
+      },
+      'broadly-1': {
+        phrase: 'broadly resilient ... may erode',
+        cat: 'probability',
+        catLabel: 'Probability & Qualified Assessment',
+        effect: 'Acknowledges overall Q3 margin strength while flagging conditional FX downside if receivables remain unhedged.',
+        blunt: '“Margins were fine, but EUR/USD swings will destroy Q4 profit.” — Lacks analytical nuance.'
+      },
+      'tentatively-1': {
+        phrase: 'tentatively modeled ... approximately €4.2 million',
+        cat: 'probability',
+        catLabel: 'Probability & Provisional Modeling',
+        effect: 'Signals that the €4.2M revenue deferral figure is a working baseline estimate rather than an audited final sum.',
+        blunt: '“We are going to lose €4.2 million in Q4 revenue.” — Confuses a timing deferral with a permanent loss.'
+      },
+      'ostensibly-1': {
+        phrase: 'would ostensibly represent ... could nonetheless',
+        cat: 'criticism',
+        catLabel: 'Veiled Criticism & Accounting Skepticism',
+        effect: '"Ostensibly" signals polite skepticism toward treating a Q4→Q1 deferral as harmless, since it still threatens year-end loan covenants.',
+        blunt: '“Calling this a harmless timing variance is naive because it breaks our bank covenants.” — Dismissive of accounting colleagues.'
+      },
+      'might-consider': {
+        phrase: 'might consider negotiating',
+        cat: 'caution',
+        catLabel: 'Polite Caution & Departmental Deference',
+        effect: 'Double-hedges ("might" + "consider") a sensitive banking recommendation so Treasury retains full strategic ownership.',
+        blunt: '“Treasury must ask the banks for a covenant waiver immediately.” — Oversteps audit mandate into Treasury authority.'
+      },
+      'would-perhaps': {
+        phrase: 'It would perhaps be premature ... might alienate',
+        cat: 'caution',
+        catLabel: 'Polite Caution & Interpersonal Risk',
+        effect: 'Softens a warning against invoking breach-of-contract penalties while engineers are still needed for go-live.',
+        blunt: '“Suing the vendor now would be a stupid mistake that makes engineers quit.” — Undiplomatic and colloquial.'
+      },
+      'ought-2': {
+        phrase: 'ought to review ... should probably require',
+        cat: 'criticism',
+        catLabel: 'Veiled Criticism & Governance Reform',
+        effect: 'Combines legal prudence ("ought to") with a softened governance critique ("should probably") implying past sign-offs lacked rigor.',
+        blunt: '“Legal must check the contract, and we must stop letting people approve milestones without finance.” — Bluntly criticizes past project sponsors.'
+      },
+      'may-wish': {
+        phrase: 'may wish to adopt',
+        cat: 'caution',
+        catLabel: 'Polite Caution & Executive Deference',
+        effect: 'Classic board-level formula framing a major rollout pivot as an executive choice rather than an order.',
+        blunt: '“The Steering Committee must cancel the global launch and do domestic hubs only.” — Insubordinate tone toward senior leadership.'
+      },
+      'should-2': {
+        phrase: 'should establish ... roughly €650,000 ... will inevitably',
+        cat: 'caution',
+        catLabel: 'Polite Caution & Prudent Budgeting',
+        effect: 'Pairs a measured budget recommendation with an honest acknowledgment of near-term administrative costs.',
+        blunt: '“Controllers have to set aside €650,000, which is going to cost extra money.” — Lacks executive polish.'
+      }
+    };
+
+    const clozeItems = [
+      {
+        id: 1,
+        correct: 'may present',
+        options: ['may present', 'will definitely guarantee', 'never presents'],
+        rationale: '"may present" expresses a realistic, evidence-based risk without overstating certainty.'
+      },
+      {
+        id: 2,
+        correct: 'Admittedly',
+        options: ['Admittedly', 'Recklessly', 'Consequently'],
+        rationale: '"Admittedly" concedes a reassuring point upfront before introducing a serious bottleneck warning.'
+      },
+      {
+        id: 3,
+        correct: 'ought to maintain',
+        options: ['ought to maintain', 'must blindly ignore', 'refuse to hold'],
+        rationale: '"ought to maintain" conveys strong professional advisability without sounding authoritarian.'
+      },
+      {
+        id: 4,
+        correct: 'presumably assumed',
+        options: ['presumably assumed', 'maliciously conspired', 'certainly verified'],
+        rationale: '"presumably assumed" diplomatically flags an unverified procurement assumption without accusing managers of misconduct.'
+      },
+      {
+        id: 5,
+        correct: 'could conceivably',
+        options: ['could conceivably', 'will never', 'must immediately'],
+        rationale: '"could conceivably" stretches the risk horizon to include severe regulatory penalties without claiming certainty.'
+      },
+      {
+        id: 6,
+        correct: 'One might argue',
+        options: ['One might argue', 'Everyone knows for a fact', 'I personally blame you'],
+        rationale: '"One might argue" uses an impersonal subject to critique a past coordination gap diplomatically.'
+      },
+      {
+        id: 7,
+        correct: 'tentatively modeled',
+        options: ['tentatively modeled', 'permanently locked in', 'wildly guessed'],
+        rationale: '"tentatively modeled" indicates that financial projections are provisional and subject to refinement.'
+      },
+      {
+        id: 8,
+        correct: 'would ostensibly',
+        options: ['would ostensibly', 'will certainly never', 'falsely proves'],
+        rationale: '"would ostensibly" signals polite skepticism toward an accounting label that still endangers loan covenants.'
+      },
+      {
+        id: 9,
+        correct: 'might consider',
+        options: ['might consider', 'are ordered to begin', 'must avoid'],
+        rationale: '"might consider" double-hedges a sensitive banking suggestion to respect Treasury\'s authority.'
+      },
+      {
+        id: 10,
+        correct: 'would perhaps',
+        options: ['would perhaps', 'will definitely', 'is legally required to'],
+        rationale: '"would perhaps" softens a warning against invoking formal breach-of-contract remedies too early.'
+      },
+      {
+        id: 11,
+        correct: 'should probably',
+        options: ['should probably', 'must never', 'might accidentally'],
+        rationale: '"should probably" softens a corrective governance rule while implying past sign-offs lacked oversight.'
+      },
+      {
+        id: 12,
+        correct: 'may wish to adopt',
+        options: ['may wish to adopt', 'are forced to obey', 'should immediately abandon'],
+        rationale: '"may wish to adopt" is the standard deferential executive formula for recommending strategy to a Steering Committee.'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 4. STEP 4 DATA: 8 MCQS & 4 REWRITING/ANALYSIS TASKS
+    // -------------------------------------------------------------------------
+    const step4MCQs = [
+      {
+        id: 'q1',
+        category: 'Comprehension + Risk Calculus',
+        question: 'Why does the auditor warn against building a higher warehouse safety-stock buffer through December, despite recommending it?',
+        options: [
+          'Regional warehouses lack physical storage capacity for electronic subassemblies.',
+          'It would tie up working capital at an inopportune point in the fiscal cycle.',
+          'Customs authorities prohibit holding safety stock prior to ERP cutover.',
+          'It would violate service-level agreements with the freight-forwarding vendor.'
+        ],
+        correctIndex: 1,
+        rationale: 'In Paragraph 1, the memo notes that regional warehouses "ought to maintain a higher safety-stock buffer through December, though doing so would inevitably tie up working capital at an inopportune moment in the fiscal cycle."'
+      },
+      {
+        id: 'q2',
+        category: 'Tone Analysis — Veiled Criticism',
+        question: 'In Paragraph 2, what is the rhetorical effect of writing "departmental leads presumably assumed that the software’s built-in compliance engine would automatically reconcile legacy duty classifications"?',
+        options: [
+          'It praises department leads for trusting automated compliance tools.',
+          'It proves that the vendor intentionally deceived the procurement team.',
+          'It attributes a costly oversight to an unverified assumption without directly accusing managers of incompetence.',
+          'It shifts legal liability for tariff errors entirely onto customs brokers.'
+        ],
+        correctIndex: 2,
+        rationale: 'The hedging adverb "presumably" politely flags a faulty, unverified assumption made during procurement while preserving professional relationships.'
+      },
+      {
+        id: 'q3',
+        category: 'Grammar & Register — Inverted Conditional',
+        question: 'Why does the author begin a sentence with "Should customs authorities interpret these discrepancies as systemic negligence..." rather than "If customs authorities interpret..."?',
+        options: [
+          'Fronted "Should" elevates formality and frames a high-stakes regulatory risk with diplomatic understatement.',
+          'Fronted "Should" indicates that customs authorities have already issued fines.',
+          'It expresses moral obligation on the part of border inspectors.',
+          'It makes the sentence shorter so it fits inside a financial table.'
+        ],
+        correctIndex: 0,
+        rationale: 'In formal corporate and legal English, an inverted conditional beginning with "Should" replaces "If" to convey serious, understated diplomatic caution.'
+      },
+      {
+        id: 'q4',
+        category: 'Financial & Accounting Nuance',
+        question: 'According to the Treasury section, why would a €4.2 million revenue deferral from Q4 to Q1 still be dangerous even though it is "ostensibly" only a timing variance?',
+        options: [
+          'Deferred revenue is taxed at double the normal corporate rate in Q1.',
+          'It could cause the company to breach year-end liquidity covenants on its revolving credit facility.',
+          'Customers are legally entitled to cancel orders delayed past December 31.',
+          'It would force the company to restate its third-quarter gross margins.'
+        ],
+        correctIndex: 1,
+        rationale: 'While shifting €4.2M into Q1 looks like a mere timing variance on paper, Paragraph 3 explains that "it could nonetheless complicate compliance with our revolving credit facility’s year-end liquidity covenants."'
+      },
+      {
+        id: 'q5',
+        category: 'Pragmatic Skepticism',
+        question: 'What does the adverb "ostensibly" signal in the phrase "would ostensibly represent a timing variance"?',
+        options: [
+          'Complete agreement with the accounting department’s reassuring view.',
+          'Statistical certainty that the delay will last less than 24 hours.',
+          'Polite skepticism—suggesting that while it looks benign on paper, its practical consequences are serious.',
+          'Regret that the audit team cannot calculate foreign-exchange losses.'
+        ],
+        correctIndex: 2,
+        rationale: '"Ostensibly" means "apparently or purportedly, but perhaps not actually"—allowing the auditor to question an overly comforting accounting label diplomatically.'
+      },
+      {
+        id: 'q6',
+        category: 'Vendor Governance & Pragmatism',
+        question: 'Why does the audit team advise against immediately invoking formal breach-of-contract remedies against the implementation partner?',
+        options: [
+          'The service-level agreement contains no financial penalties for downtime.',
+          'Doing so might alienate key engineering staff during a critical deployment window.',
+          'Independent consultants confirmed that all API connectors are already complete.',
+          'Legal counsel is unavailable until the first quarter of next year.'
+        ],
+        correctIndex: 1,
+        rationale: 'Paragraph 4 states: "It would perhaps be premature to invoke formal breach-of-contract remedies at this stage, as doing so might alienate key engineering personnel during a sensitive deployment window."'
+      },
+      {
+        id: 'q7',
+        category: 'Polite Caution & Deference',
+        question: 'Compare "the Steering Committee may wish to adopt a phased rollout strategy" with "the Steering Committee must adopt a phased rollout strategy." Why is the original phrasing chosen?',
+        options: [
+          'The audit office is uncertain whether a phased rollout will actually work.',
+          'An audit office advises senior executives rather than commanding them; "may wish to" preserves executive autonomy while signaling urgency.',
+          '"May wish to" implies that doing nothing is equally acceptable.',
+          '"Must" is grammatically incorrect when referring to a committee.'
+        ],
+        correctIndex: 1,
+        rationale: 'In institutional hierarchies, internal audit reports to executive leadership. "May wish to" is a deferential convention that respects decision-making authority while delivering a clear recommendation.'
+      },
+      {
+        id: 'q8',
+        category: 'Synthesis & Mitigation Strategy',
+        question: 'How does restricting the November launch to domestic distribution hubs address both IT and trade compliance risks simultaneously?',
+        options: [
+          'It eliminates the need for a €650,000 contingency reserve and cancels forward FX hedging.',
+          'It lets engineers fix manifest latency in a low-risk environment while preventing customs bottlenecks and tariff penalties on cross-border shipments.',
+          'It forces customs authorities to waive Harmonized System tariff updates until Q2.',
+          'It allows regional warehouses to reduce their safety-stock buffers immediately.'
+        ],
+        correctIndex: 1,
+        rationale: 'Paragraph 5 explains that a domestic-only initial launch allows technical teams to resolve manifest-synchronization errors in a controlled environment while preserving uninterrupted cross-border trade flows.'
+      }
+    ];
+
+    const rewritingTasks = [
+      {
+        id: 'rw1',
+        title: 'Task 1: Softening Blunt Criticism (Cross-Departmental Accountability)',
+        instruction: 'Rewrite this blunt draft into diplomatic audit prose suitable for an executive memorandum:',
+        sourcePrompt: '“The IT and trade teams failed to talk to each other before buying the software, which caused 14% of our electronics to get the wrong tariff codes.”',
+        modelResponse: '“One might argue that earlier cross-departmental consultation between trade-compliance officers and IT architects during the procurement phase would have prevented this ambiguity, as preliminary audits indicate that roughly fourteen percent of electronic subassemblies might have been misclassified.”',
+        devicesUsed: [
+          'One might argue ... would have prevented (impersonal subject + counterfactual modal replacing direct blame)',
+          'preliminary audits indicate (evidence-based attribution)',
+          'roughly fourteen percent (approximator hedge)',
+          'might have been misclassified (epistemic modal softening unfinalized audit figures)'
+        ]
+      },
+      {
+        id: 'rw2',
+        title: 'Task 2: Calibrating Financial Probability (FX & Covenant Risk)',
+        instruction: 'Rewrite this alarmist statement using appropriate epistemic modals and approximators:',
+        sourcePrompt: '“Currency swings will wipe out our Q4 profits, and €4.2 million in delayed shipments is going to violate our bank loan rules.”',
+        modelResponse: '“Unfavorable foreign-exchange movements may erode net operating income if unhedged receivables continue to accumulate, while delayed customs clearances could push approximately €4.2 million in recognized revenue into Q1, potentially complicating compliance with year-end liquidity covenants.”',
+        devicesUsed: [
+          'may erode (calibrated probability rather than "will wipe out")',
+          'could push / potentially complicating (conditional risk framing)',
+          'approximately €4.2 million (approximator adverb protecting numerical precision)'
+        ]
+      },
+      {
+        id: 'rw3',
+        title: 'Task 3: De-escalating Legal & Governance Advice',
+        instruction: 'Rewrite this aggressive directive for an executive audience:',
+        sourcePrompt: '“Legal needs to sue the vendor right now for missing milestones, and finance has to sign off on every future step because current approvals are a joke.”',
+        modelResponse: '“It would perhaps be premature to invoke formal breach-of-contract remedies at this stage; however, legal counsel ought to review our service-level agreements, and future stage-gate approvals should probably require documented sign-off from both finance and logistics directors.”',
+        devicesUsed: [
+          'It would perhaps be premature (stacked hypothetical + adverb cautioning against escalation)',
+          'ought to review (measured professional advisability instead of "needs to")',
+          'should probably require (softened directive implying past governance lapses without insulting colleagues)'
+        ]
+      },
+      {
+        id: 'rw4',
+        title: 'Task 4: Decoding Diplomatic Subtext',
+        instruction: 'Read this sentence from the memo and explain in 2–3 sentences what actually happened in plain, unhedged English, identifying which words create diplomatic distance:',
+        sourcePrompt: '“Throughout the past two quarters, milestone sign-offs appear to have been granted on the basis of optimistic progress summaries rather than verifiable user-acceptance testing.”',
+        modelResponse: 'Plain-English meaning: Over the last six months, project managers approved vendor milestones based purely on the vendor’s reassuring status reports without actually testing whether the software worked. Diplomatic distance is created by the hedging verb phrase "appear to have been granted" (avoiding direct accusation of negligence), the passive voice (hiding who signed off), and the euphemism "optimistic progress summaries" (politely describing inaccurate or unverified vendor claims).',
+        devicesUsed: [
+          'appear to have been granted (epistemic distancing + agentless passive)',
+          'optimistic progress summaries (diplomatic euphemism for unverified vendor claims)'
+        ]
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 5. APPLICATION STATE & TIMER LOGIC
+    // -------------------------------------------------------------------------
+    let currentStep = 1;
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    // Step 2A state
+    let selectedLeftId = null;
+    let userPairs = {}; // { leftId: rightId }
+    let part2AScore = null;
+
+    // Step 2B state
+    let userClassifications = {}; // { b1: 'probability', ... }
+    let part2BScore = null;
+
+    // Step 3 state
+    let currentMemoMode = 'reader';
+    let clozeScore = null;
+
+    // Step 4 state
+    let step4MCQScore = null;
+
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60).toString().padStart(2, '0');
+      const secs = (totalSec % 60).toString().padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btn.textContent = 'Resume';
+        btn.classList.remove('bg-amber-600', 'hover:bg-amber-500');
+        btn.classList.add('bg-blue-600', 'hover:bg-blue-500');
+      } else {
+        isTimerRunning = true;
+        btn.textContent = 'Pause';
+        btn.classList.remove('bg-blue-600', 'hover:bg-blue-500');
+        btn.classList.add('bg-amber-600', 'hover:bg-amber-500');
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          document.getElementById('timer-display').textContent = formatTime(timerSeconds);
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerSeconds = 0;
+      document.getElementById('timer-display').textContent = '00:00';
+      const btn = document.getElementById('timer-toggle-btn');
+      btn.textContent = 'Start';
+      btn.classList.remove('bg-amber-600', 'hover:bg-amber-500');
+      btn.classList.add('bg-blue-600', 'hover:bg-blue-500');
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. NAVIGATION & PROGRESS TABS
+    // -------------------------------------------------------------------------
+    function goToStep(stepNum) {
+      currentStep = stepNum;
+      document.querySelectorAll('.step-section').forEach((sec, idx) => {
+        if (idx + 1 === stepNum) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.step-tab').forEach((tab, idx) => {
+        const num = idx + 1;
+        const dot = document.getElementById(`tab-status-${num}`);
+        if (num === stepNum) {
+          tab.classList.add('bg-white', 'text-navy-900', 'shadow-sm', 'border-slate-200');
+          tab.classList.remove('text-slate-300', 'hover:bg-slate-800', 'border-transparent');
+          dot.classList.remove('bg-slate-600', 'bg-emerald-400');
+          dot.classList.add('bg-blue-600');
+        } else {
+          tab.classList.remove('bg-white', 'text-navy-900', 'shadow-sm', 'border-slate-200');
+          tab.classList.add('text-slate-300', 'hover:bg-slate-800', 'border-transparent');
+          dot.classList.remove('bg-blue-600', 'bg-blue-400');
+          // Mark completed if scored or visited earlier
+          if (
+            (num === 1) ||
+            (num === 2 && part2AScore !== null && part2BScore !== null) ||
+            (num === 3 && clozeScore !== null) ||
+            (num === 4 && step4MCQScore !== null)
+          ) {
+            dot.classList.add('bg-emerald-400');
+            dot.classList.remove('bg-slate-600');
+          } else {
+            dot.classList.add('bg-slate-600');
+          }
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateGlobalScoreboards() {
+      const s2a = part2AScore !== null ? `${part2AScore} / 10` : '— / 10';
+      const s2b = part2BScore !== null ? `${part2BScore} / 9` : '— / 9';
+      const s3 = clozeScore !== null ? `${clozeScore} / 12` : '— / 12';
+      const s4a = step4MCQScore !== null ? `${step4MCQScore} / 8` : '— / 8';
+
+      document.getElementById('summary-2a').textContent = s2a;
+      document.getElementById('summary-2b').textContent = s2b;
+      document.getElementById('summary-3').textContent = s3;
+      document.getElementById('summary-4a').textContent = s4a;
+
+      if (part2AScore !== null || part2BScore !== null) {
+        const total2 = (part2AScore || 0) + (part2BScore || 0);
+        document.getElementById('step2-total-score').textContent = `${total2} / 19`;
+      } else {
+        document.getElementById('step2-total-score').textContent = '— / 19';
+      }
+
+      if (step4MCQScore !== null) {
+        document.getElementById('step4-mcq-score').textContent = s4a;
+      } else {
+        document.getElementById('step4-mcq-score').textContent = '— / 8';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. STEP 1 RENDERING & FILTERING
+    // -------------------------------------------------------------------------
+    function renderStudyCards(filter = 'all') {
+      const container = document.getElementById('study-cards-container');
+      const groups = [
+        {
+          key: 'probability',
+          title: 'Category 1: Probability & Epistemic Uncertainty',
+          subtitle: 'Writers in finance, IT, and trade compliance rely on epistemic modals and approximator adverbs to quantify risk without making unverified guarantees.',
+          badgeClass: 'badge-prob',
+          headerBg: 'bg-blue-50/70 border-blue-200'
+        },
+        {
+          key: 'criticism',
+          title: 'Category 2: Veiled Criticism & Diplomatic Accountability',
+          subtitle: 'In corporate hierarchies, blaming colleagues or vendors directly creates defensiveness. Modals and hedging adverbs expose flawed decisions while preserving neutrality.',
+          badgeClass: 'badge-crit',
+          headerBg: 'bg-amber-50/70 border-amber-200'
+        },
+        {
+          key: 'caution',
+          title: 'Category 3: Polite Caution & Softened Recommendations',
+          subtitle: 'When advising senior executives, legal counsel, or lending partners, direct imperatives sound insubordinate. Softened modals frame warnings as prudent options.',
+          badgeClass: 'badge-caut',
+          headerBg: 'bg-teal-50/70 border-teal-200'
+        }
+      ];
+
+      const visibleGroups = filter === 'all' ? groups : groups.filter(g => g.key === filter);
+
+      container.innerHTML = visibleGroups.map(group => {
+        const items = studyItems.filter(i => i.category === group.key);
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b ${group.headerBg}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-base sm:text-lg font-bold text-navy-900">${group.title}</h4>
+                <span class="${group.badgeClass} text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                  ${items.length} Expressions
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">${group.subtitle}</p>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+              ${items.map(item => `
+                <div class="p-5 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start hover:bg-slate-50/70 transition">
+                  <div class="lg:col-span-3">
+                    <span class="${group.badgeClass} inline-block px-3 py-1 rounded-lg text-sm font-bold">
+                      ${item.expression}
+                    </span>
+                  </div>
+                  <div class="lg:col-span-5 space-y-1.5">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Memo Excerpt</div>
+                    ${item.excerpts.map(ex => `<p class="text-xs sm:text-sm font-serif text-slate-800 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-2">${ex}</p>`).join('')}
+                  </div>
+                  <div class="lg:col-span-4">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Pragmatic Function</div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.functionText}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterStudyCards(filter) {
+      document.querySelectorAll('.study-filter-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-filter') === filter;
+        if (isTarget) {
+          btn.classList.add('ring-2', 'ring-offset-1', 'ring-navy-900');
+        } else {
+          btn.classList.remove('ring-2', 'ring-offset-1', 'ring-navy-900');
+        }
+      });
+      renderStudyCards(filter);
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. STEP 2A: CLICK-TO-MATCH EXERCISE
+    // -------------------------------------------------------------------------
+    function renderPart2A(checkedResults = null) {
+      const leftContainer = document.getElementById('match-left-list');
+      const rightContainer = document.getElementById('match-right-list');
+
+      // Update paired pill
+      const pairedCount = Object.keys(userPairs).length;
+      document.getElementById('part2a-status-pill').textContent = `${pairedCount} / 10 Paired`;
+
+      // Render Left Cards
+      leftContainer.innerHTML = part2APairs.map(item => {
+        const isSelected = selectedLeftId === item.id;
+        const pairedRightId = userPairs[item.id];
+        let borderClass = 'border-slate-200 bg-white hover:border-blue-400';
+        let badgeHtml = `<span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>`;
+
+        if (checkedResults) {
+          const isCorrect = checkedResults[item.id];
+          if (isCorrect) {
+            borderClass = 'border-emerald-400 bg-emerald-50/60';
+            badgeHtml = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">✓</span>`;
+          } else {
+            borderClass = 'border-rose-400 bg-rose-50/60';
+            badgeHtml = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0">✕</span>`;
+          }
+        } else if (isSelected) {
+          borderClass = 'border-blue-600 bg-blue-50 ring-2 ring-blue-500/30';
+          badgeHtml = `<span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>`;
+        } else if (pairedRightId) {
+          borderClass = 'border-indigo-300 bg-indigo-50/40';
+          badgeHtml = `<span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${item.id}</span>`;
+        }
+
+        const rightLabelIndex = pairedRightId ? part2ARightOrder.indexOf(pairedRightId) : -1;
+        const rightLetter = rightLabelIndex >= 0 ? String.fromCharCode(65 + rightLabelIndex) : null;
+
+        return `
+          <button type="button" onclick="handleLeftClick(${item.id})" class="w-full text-left p-3.5 rounded-xl border ${borderClass} transition flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              ${badgeHtml}
+              <span class="text-xs sm:text-sm font-semibold text-navy-900 leading-snug">${item.expression}</span>
+            </div>
+            ${rightLetter ? `<span class="shrink-0 px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold">→ ${rightLetter}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      // Render Right Cards
+      rightContainer.innerHTML = part2ARightOrder.map((rightId, idx) => {
+        const item = part2APairs.find(p => p.id === rightId);
+        const letter = String.fromCharCode(65 + idx);
+        // Find if any left item is paired with this rightId
+        const linkedLeftId = Object.keys(userPairs).find(k => userPairs[k] === rightId);
+
+        let borderClass = 'border-slate-200 bg-white hover:border-blue-400';
+        let badgeHtml = `<span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0">${letter}</span>`;
+
+        if (checkedResults && linkedLeftId) {
+          const isCorrect = checkedResults[linkedLeftId];
+          if (isCorrect) {
+            borderClass = 'border-emerald-400 bg-emerald-50/60';
+            badgeHtml = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${letter}</span>`;
+          } else {
+            borderClass = 'border-rose-400 bg-rose-50/60';
+            badgeHtml = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${letter}</span>`;
+          }
+        } else if (linkedLeftId) {
+          borderClass = 'border-indigo-300 bg-indigo-50/40';
+          badgeHtml = `<span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${letter}</span>`;
+        } else if (selectedLeftId !== null) {
+          borderClass = 'border-blue-200 bg-blue-50/20 hover:border-blue-500 hover:bg-blue-50/60';
+        }
+
+        return `
+          <button type="button" onclick="handleRightClick(${rightId})" class="w-full text-left p-3.5 rounded-xl border ${borderClass} transition flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              ${badgeHtml}
+              <span class="text-xs sm:text-sm text-slate-700 leading-snug">${item.functionText}</span>
+            </div>
+            ${linkedLeftId ? `<span class="shrink-0 px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold">#${linkedLeftId}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleLeftClick(leftId) {
+      // If already paired and clicked again without selecting another, unpair it
+      if (selectedLeftId === leftId) {
+        selectedLeftId = null;
+      } else if (userPairs[leftId] && selectedLeftId === null) {
+        delete userPairs[leftId];
+        selectedLeftId = leftId;
+      } else {
+        selectedLeftId = leftId;
+      }
+      document.getElementById('part2a-feedback').textContent = '';
+      renderPart2A();
+    }
+
+    function handleRightClick(rightId) {
+      // If this right item is already paired and no left item is active, unpair it
+      const existingLeft = Object.keys(userPairs).find(k => userPairs[k] === rightId);
+      if (selectedLeftId === null) {
+        if (existingLeft) {
+          delete userPairs[existingLeft];
+          renderPart2A();
+        }
+        return;
+      }
+
+      // Remove any previous pairing to this rightId
+      if (existingLeft) {
+        delete userPairs[existingLeft];
+      }
+
+      userPairs[selectedLeftId] = rightId;
+      selectedLeftId = null;
+      document.getElementById('part2a-feedback').textContent = '';
+      renderPart2A();
+    }
+
+    function checkPart2A() {
+      const results = {};
+      let correct = 0;
+      part2APairs.forEach(item => {
+        const isMatch = userPairs[item.id] === item.id;
+        results[item.id] = isMatch;
+        if (isMatch) correct++;
+      });
+      part2AScore = correct;
+      renderPart2A(results);
+      updateGlobalScoreboards();
+
+      const fb = document.getElementById('part2a-feedback');
+      if (correct === 10) {
+        fb.innerHTML = `<span class="text-emerald-700">Excellent! 10 / 10 exact pragmatic matches.</span>`;
+      } else {
+        fb.innerHTML = `<span class="text-amber-700">Score: ${correct} / 10. Unlink incorrect pairs (highlighted in red) and try again, or inspect the Answer Key.</span>`;
+      }
+    }
+
+    function resetPart2A() {
+      selectedLeftId = null;
+      userPairs = {};
+      part2AScore = null;
+      document.getElementById('part2a-feedback').textContent = '';
+      renderPart2A();
+      updateGlobalScoreboards();
+    }
+
+    function togglePart2AExplanations() {
+      const drawer = document.getElementById('part2a-key-drawer');
+      const btn = document.getElementById('btn-2a-explain');
+      if (drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden');
+        btn.textContent = 'Hide Answer Key & Explanations';
+        const list = document.getElementById('part2a-key-list');
+        list.innerHTML = part2APairs.map(p => {
+          const rightIdx = part2ARightOrder.indexOf(p.id);
+          const letter = String.fromCharCode(65 + rightIdx);
+          return `
+            <div class="bg-white border border-slate-200 rounded-lg p-3">
+              <div class="font-bold text-navy-900 mb-1">${p.id} → ${letter}: ${p.expression}</div>
+              <div class="text-slate-600">${p.functionText}</div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        drawer.classList.add('hidden');
+        btn.textContent = 'Show Answer Key & Explanations';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. STEP 2B: QUICK-CLASSIFY MATRIX
+    // -------------------------------------------------------------------------
+    function renderPart2B(showFeedback = false) {
+      const container = document.getElementById('classify-matrix-container');
+      const categories = [
+        { key: 'probability', label: 'Probability', activeClass: 'bg-blue-600 text-white border-blue-600' },
+        { key: 'criticism', label: 'Veiled Criticism', activeClass: 'bg-amber-600 text-white border-amber-600' },
+        { key: 'caution', label: 'Polite Caution', activeClass: 'bg-teal-600 text-white border-teal-600' }
+      ];
+
+      container.innerHTML = part2BItems.map((item, idx) => {
+        const chosen = userClassifications[item.id];
+        const isCorrect = chosen === item.answer;
+
+        let rowBorder = 'border-slate-200 bg-slate-50/40';
+        if (showFeedback) {
+          rowBorder = isCorrect ? 'border-emerald-300 bg-emerald-50/40' : 'border-rose-300 bg-rose-50/40';
+        }
+
+        return `
+          <div class="p-4 rounded-xl border ${rowBorder} transition">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex items-start gap-2.5">
+                <span class="text-xs font-bold text-slate-400 mt-0.5">${idx + 1}.</span>
+                <span class="text-xs sm:text-sm font-medium text-navy-900">${item.phrase}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                ${categories.map(cat => {
+                  const isSelected = chosen === cat.key;
+                  const btnStyle = isSelected
+                    ? cat.activeClass
+                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+                  return `
+                    <button type="button" onclick="selectClassification('${item.id}', '${cat.key}')" class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${btnStyle}">
+                      ${cat.label}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            ${showFeedback ? `
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200/70 text-xs flex items-start gap-2 ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+                <span class="font-bold shrink-0">${isCorrect ? '✓ Correct:' : '✕ Incorrect:'}</span>
+                <span>${item.rationale}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectClassification(itemId, categoryKey) {
+      userClassifications[itemId] = categoryKey;
+      document.getElementById('part2b-feedback').textContent = '';
+      renderPart2B(false);
+    }
+
+    function checkPart2B() {
+      let correct = 0;
+      part2BItems.forEach(item => {
+        if (userClassifications[item.id] === item.answer) correct++;
+      });
+      part2BScore = correct;
+      renderPart2B(true);
+      updateGlobalScoreboards();
+
+      const fb = document.getElementById('part2b-feedback');
+      fb.innerHTML = correct === 9
+        ? `<span class="text-emerald-700">Perfect! 9 / 9 classifications correct.</span>`
+        : `<span class="text-amber-700">Score: ${correct} / 9. Review the rationales below each item.</span>`;
+    }
+
+    function resetPart2B() {
+      userClassifications = {};
+      part2BScore = null;
+      document.getElementById('part2b-feedback').textContent = '';
+      renderPart2B(false);
+      updateGlobalScoreboards();
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. STEP 3: ANNOTATED READER & CLOZE PRACTICE MODE
+    // -------------------------------------------------------------------------
+    function renderMemoContent() {
+      const readerBody = document.getElementById('memo-reader-body');
+      const clozeBody = document.getElementById('memo-cloze-body');
+
+      // Annotated Study Reader HTML
+      readerBody.innerHTML = `
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">Operational Readiness and IT Cutover Risks</h4>
+          <p>
+            Initial findings from our third-quarter operational review suggest that the scheduled November cutover to the new cloud-based Enterprise Resource Planning platform <span onclick="inspectMemoPhrase('may-1', this)" class="memo-highlight hl-prob">may present</span> greater short-term financial exposure than earlier projections indicated. While the vendor’s technical team maintains that core accounting modules are functioning within acceptable parameters, recent stress tests imply that automated customs-manifest generation <span onclick="inspectMemoPhrase('might-1', this)" class="memo-highlight hl-prob">might experience</span> latency under peak seasonal shipping volumes. <span onclick="inspectMemoPhrase('admittedly-1', this)" class="memo-highlight hl-caut">Admittedly</span>, a brief transitional slowdown <span onclick="inspectMemoPhrase('admittedly-1', this)" class="memo-highlight hl-prob">would not necessarily</span> jeopardize annual revenue targets; however, even a forty-eight-hour bottleneck at major European and North American ports of entry <span onclick="inspectMemoPhrase('could-1', this)" class="memo-highlight hl-prob">could trigger</span> substantial demurrage fees and disrupt downstream manufacturing schedules. Under the current timeline, regional warehouses <span onclick="inspectMemoPhrase('ought-1', this)" class="memo-highlight hl-caut">ought to maintain</span> a higher safety-stock buffer through December, though doing so <span onclick="inspectMemoPhrase('ought-1', this)" class="memo-highlight hl-prob">would inevitably</span> tie up working capital at an inopportune moment in the fiscal cycle.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">Cross-Border Trade and Tariff Classification Exposure</h4>
+          <p>
+            Equally concerning is the apparent misalignment between our updated digital product catalog and revised Harmonized System tariff codes across three primary export corridors. During the procurement phase, departmental leads <span onclick="inspectMemoPhrase('presumably-1', this)" class="memo-highlight hl-crit">presumably assumed</span> that the software’s built-in compliance engine would automatically reconcile legacy duty classifications with updated regulatory schedules. In practice, preliminary audits indicate that <span onclick="inspectMemoPhrase('roughly-1', this)" class="memo-highlight hl-prob">roughly</span> fourteen percent of high-value electronic subassemblies <span onclick="inspectMemoPhrase('roughly-1', this)" class="memo-highlight hl-prob">might have been</span> misclassified during pilot runs. <span onclick="inspectMemoPhrase('should-inv', this)" class="memo-highlight hl-caut">Should</span> customs authorities interpret these discrepancies as systemic negligence rather than minor clerical oversights, the company <span onclick="inspectMemoPhrase('should-inv', this)" class="memo-highlight hl-prob">could conceivably</span> face retroactive duty assessments alongside heightened border inspection rates. <span onclick="inspectMemoPhrase('one-might', this)" class="memo-highlight hl-crit">One might argue</span> that earlier cross-departmental consultation between trade-compliance officers and IT architects <span onclick="inspectMemoPhrase('one-might', this)" class="memo-highlight hl-crit">would have prevented</span> this ambiguity; nevertheless, management <span onclick="inspectMemoPhrase('should-1', this)" class="memo-highlight hl-caut">should prioritize</span> a manual verification of all active bills of lading before the automated system assumes full transactional authority.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">Treasury Liquidity and Foreign-Exchange Pressures</h4>
+          <p>
+            From a treasury perspective, these operational vulnerabilities coincide with a noticeably tighter credit environment. Although third-quarter gross margins remained <span onclick="inspectMemoPhrase('broadly-1', this)" class="memo-highlight hl-prob">broadly resilient</span>, unfavorable foreign-exchange movements—particularly the sustained volatility between the euro and the dollar—<span onclick="inspectMemoPhrase('broadly-1', this)" class="memo-highlight hl-prob">may erode</span> net operating income if unhedged receivables continue to accumulate. Finance teams have <span onclick="inspectMemoPhrase('tentatively-1', this)" class="memo-highlight hl-prob">tentatively modeled</span> a baseline scenario in which delayed customs clearances push <span onclick="inspectMemoPhrase('tentatively-1', this)" class="memo-highlight hl-prob">approximately</span> €4.2 million in recognized revenue from the fourth quarter into the first quarter of next year. While such a deferral <span onclick="inspectMemoPhrase('ostensibly-1', this)" class="memo-highlight hl-crit">would ostensibly represent</span> a timing variance rather than a permanent loss, it <span onclick="inspectMemoPhrase('ostensibly-1', this)" class="memo-highlight hl-prob">could nonetheless</span> complicate compliance with our revolving credit facility’s year-end liquidity covenants. Consequently, treasury leadership <span onclick="inspectMemoPhrase('might-consider', this)" class="memo-highlight hl-caut">might consider negotiating</span> a temporary covenant waiver with our primary lending syndicate, or at least expanding short-term forward-hedging coverage to insulate cash flows against further currency swings.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">Vendor Governance and Contractual Oversight</h4>
+          <p>
+            A candid review of project governance also raises questions regarding external vendor oversight. Throughout the past two quarters, milestone sign-offs appear to have been granted on the basis of optimistic progress summaries rather than verifiable user-acceptance testing. The implementation partner has repeatedly assured stakeholders that remaining API connectors between our freight-forwarding portals and general ledger accounts will be stabilized prior to launch; yet independent consultants suggest that several critical data-mapping routines remain incomplete. It <span onclick="inspectMemoPhrase('would-perhaps', this)" class="memo-highlight hl-caut">would perhaps</span> be premature to invoke formal breach-of-contract remedies at this stage, as doing so <span onclick="inspectMemoPhrase('would-perhaps', this)" class="memo-highlight hl-caut">might alienate</span> key engineering personnel during a sensitive deployment window. Still, legal counsel <span onclick="inspectMemoPhrase('ought-2', this)" class="memo-highlight hl-caut">ought to review</span> our service-level agreements to ensure that financial penalties for post-launch downtime are enforceable, and future stage-gate approvals <span onclick="inspectMemoPhrase('ought-2', this)" class="memo-highlight hl-crit">should probably require</span> documented sign-off from both finance and logistics directors.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">Recommended Mitigation Measures</h4>
+          <p>
+            To mitigate these converging risks without stalling digital transformation, the Steering Committee <span onclick="inspectMemoPhrase('may-wish', this)" class="memo-highlight hl-caut">may wish to adopt</span> a phased rollout strategy rather than an abrupt enterprise-wide switchover. Specifically, restricting the initial November deployment to domestic distribution hubs <span onclick="inspectMemoPhrase('may-wish', this)" class="memo-highlight hl-prob">would allow</span> technical teams to resolve manifest-synchronization errors in a controlled environment while preserving uninterrupted cross-border trade flows. Simultaneously, regional finance controllers <span onclick="inspectMemoPhrase('should-2', this)" class="memo-highlight hl-caut">should establish</span> a contingency reserve of <span onclick="inspectMemoPhrase('should-2', this)" class="memo-highlight hl-prob">roughly</span> €650,000 to absorb potential customs penalties, expedited air-freight surcharges, or temporary working-capital shortfalls. While these precautionary measures <span onclick="inspectMemoPhrase('should-2', this)" class="memo-highlight hl-prob">will inevitably</span> entail modest near-term administrative costs, they represent a prudent safeguard against far more disruptive operational and reputational consequences in the final quarter.
+          </p>
+        </section>
+      `;
+
+      // Helper to build inline cloze select
+      const makeSelect = (id) => {
+        const item = clozeItems.find(c => c.id === id);
+        // Deterministic option shuffle
+        const orderedOpts = [
+          item.options[(id) % 3],
+          item.options[(id + 1) % 3],
+          item.options[(id + 2) % 3]
+        ];
+        return `
+          <span class="inline-flex items-center align-baseline mx-0.5">
+            <select id="cloze-select-${id}" aria-label="Blank ${id}" class="px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 text-navy-900 font-semibold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="">[${id}] Choose...</option>
+              ${orderedOpts.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+            </select>
+          </span>
+        `;
+      };
+
+      // Cloze Practice HTML
+      clozeBody.innerHTML = `
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">Operational Readiness and IT Cutover Risks</h4>
+          <p>
+            Initial findings from our third-quarter operational review suggest that the scheduled November cutover to the new cloud-based Enterprise Resource Planning platform ${makeSelect(1)} greater short-term financial exposure than earlier projections indicated. While the vendor’s technical team maintains that core accounting modules are functioning within acceptable parameters, recent stress tests imply that automated customs-manifest generation might experience latency under peak seasonal shipping volumes. ${makeSelect(2)}, a brief transitional slowdown would not necessarily jeopardize annual revenue targets; however, even a forty-eight-hour bottleneck at major European and North American ports of entry could trigger substantial demurrage fees and disrupt downstream manufacturing schedules. Under the current timeline, regional warehouses ${makeSelect(3)} a higher safety-stock buffer through December, though doing so would inevitably tie up working capital at an inopportune moment in the fiscal cycle.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">Cross-Border Trade and Tariff Classification Exposure</h4>
+          <p>
+            Equally concerning is the apparent misalignment between our updated digital product catalog and revised Harmonized System tariff codes across three primary export corridors. During the procurement phase, departmental leads ${makeSelect(4)} that the software’s built-in compliance engine would automatically reconcile legacy duty classifications with updated regulatory schedules. In practice, preliminary audits indicate that roughly fourteen percent of high-value electronic subassemblies might have been misclassified during pilot runs. Should customs authorities interpret these discrepancies as systemic negligence rather than minor clerical oversights, the company ${makeSelect(5)} face retroactive duty assessments alongside heightened border inspection rates. ${makeSelect(6)} that earlier cross-departmental consultation between trade-compliance officers and IT architects would have prevented this ambiguity; nevertheless, management should prioritize a manual verification of all active bills of lading before the automated system assumes full transactional authority.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">Treasury Liquidity and Foreign-Exchange Pressures</h4>
+          <p>
+            From a treasury perspective, these operational vulnerabilities coincide with a noticeably tighter credit environment. Although third-quarter gross margins remained broadly resilient, unfavorable foreign-exchange movements—particularly the sustained volatility between the euro and the dollar—may erode net operating income if unhedged receivables continue to accumulate. Finance teams have ${makeSelect(7)} a baseline scenario in which delayed customs clearances push approximately €4.2 million in recognized revenue from the fourth quarter into the first quarter of next year. While such a deferral ${makeSelect(8)} represent a timing variance rather than a permanent loss, it could nonetheless complicate compliance with our revolving credit facility’s year-end liquidity covenants. Consequently, treasury leadership ${makeSelect(9)} negotiating a temporary covenant waiver with our primary lending syndicate, or at least expanding short-term forward-hedging coverage to insulate cash flows against further currency swings.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">Vendor Governance and Contractual Oversight</h4>
+          <p>
+            A candid review of project governance also raises questions regarding external vendor oversight. Throughout the past two quarters, milestone sign-offs appear to have been granted on the basis of optimistic progress summaries rather than verifiable user-acceptance testing. The implementation partner has repeatedly assured stakeholders that remaining API connectors between our freight-forwarding portals and general ledger accounts will be stabilized prior to launch; yet independent consultants suggest that several critical data-mapping routines remain incomplete. It ${makeSelect(10)} be premature to invoke formal breach-of-contract remedies at this stage, as doing so might alienate key engineering personnel during a sensitive deployment window. Still, legal counsel ought to review our service-level agreements to ensure that financial penalties for post-launch downtime are enforceable, and future stage-gate approvals ${makeSelect(11)} require documented sign-off from both finance and logistics directors.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h4 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-1">Recommended Mitigation Measures</h4>
+          <p>
+            To mitigate these converging risks without stalling digital transformation, the Steering Committee ${makeSelect(12)} a phased rollout strategy rather than an abrupt enterprise-wide switchover. Specifically, restricting the initial November deployment to domestic distribution hubs would allow technical teams to resolve manifest-synchronization errors in a controlled environment while preserving uninterrupted cross-border trade flows. Simultaneously, regional finance controllers should establish a contingency reserve of roughly €650,000 to absorb potential customs penalties, expedited air-freight surcharges, or temporary working-capital shortfalls. While these precautionary measures will inevitably entail modest near-term administrative costs, they represent a prudent safeguard against far more disruptive operational and reputational consequences in the final quarter.
+          </p>
+        </section>
+      `;
+    }
+
+    function inspectMemoPhrase(key, el) {
+      const data = memoAnnotations[key];
+      if (!data) return;
+
+      document.querySelectorAll('.memo-highlight').forEach(node => node.classList.remove('active-selected'));
+      if (el) el.classList.add('active-selected');
+
+      const badge = document.getElementById('inspector-badge');
+      badge.textContent = data.catLabel;
+      badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full ';
+      if (data.cat === 'probability') badge.classList.add('badge-prob');
+      if (data.cat === 'criticism') badge.classList.add('badge-crit');
+      if (data.cat === 'caution') badge.classList.add('badge-caut');
+
+      document.getElementById('inspector-content').innerHTML = `
+        <div class="space-y-3.5">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Selected Hedged Expression</div>
+            <div class="text-base font-bold text-navy-900 mt-0.5">“${data.phrase}”</div>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">Exact Pragmatic Effect</div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${data.effect}</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-rose-50/60 border border-rose-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-700 mb-1">Why Avoid a Blunt Equivalent?</div>
+            <p class="text-xs text-slate-700 leading-relaxed">${data.blunt}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function setMemoMode(mode) {
+      currentMemoMode = mode;
+      const readerBtn = document.getElementById('mode-reader-btn');
+      const clozeBtn = document.getElementById('mode-cloze-btn');
+      const readerBody = document.getElementById('memo-reader-body');
+      const clozeBody = document.getElementById('memo-cloze-body');
+      const readerToolbar = document.getElementById('reader-toolbar');
+      const clozeToolbar = document.getElementById('cloze-toolbar');
+      const inspectorCard = document.getElementById('inspector-card');
+
+      if (mode === 'reader') {
+        readerBtn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+        readerBtn.classList.remove('text-slate-700');
+        clozeBtn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+        clozeBtn.classList.add('text-slate-700');
+
+        readerBody.classList.remove('hidden');
+        clozeBody.classList.add('hidden');
+        readerToolbar.classList.remove('hidden');
+        clozeToolbar.classList.add('hidden');
+        inspectorCard.classList.remove('hidden');
+      } else {
+        clozeBtn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+        clozeBtn.classList.remove('text-slate-700');
+        readerBtn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+        readerBtn.classList.add('text-slate-700');
+
+        clozeBody.classList.remove('hidden');
+        readerBody.classList.add('hidden');
+        clozeToolbar.classList.remove('hidden');
+        readerToolbar.classList.add('hidden');
+        inspectorCard.classList.add('hidden');
+      }
+    }
+
+    function toggleMemoHighlights() {
+      const isChecked = document.getElementById('toggle-highlights-checkbox').checked;
+      const readerBody = document.getElementById('memo-reader-body');
+      if (isChecked) {
+        readerBody.classList.add('highlights-active');
+        readerBody.classList.remove('highlights-off');
+      } else {
+        readerBody.classList.remove('highlights-active');
+        readerBody.classList.add('highlights-off');
+      }
+    }
+
+    function checkClozeAnswers() {
+      let correct = 0;
+      const rationaleList = document.getElementById('cloze-rationale-list');
+      rationaleList.innerHTML = '';
+
+      clozeItems.forEach(item => {
+        const sel = document.getElementById(`cloze-select-${item.id}`);
+        const val = sel.value;
+        const isRight = val === item.correct;
+        if (isRight) {
+          correct++;
+          sel.className = 'px-2 py-0.5 rounded-md border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm';
+        } else {
+          sel.className = 'px-2 py-0.5 rounded-md border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-xs sm:text-sm';
+        }
+
+        rationaleList.innerHTML += `
+          <div class="p-2.5 rounded-lg border ${isRight ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'}">
+            <div class="font-bold ${isRight ? 'text-emerald-800' : 'text-rose-800'}">
+              Blank [${item.id}]: ${isRight ? '✓ ' + item.correct : '✕ Correct: ' + item.correct}
+            </div>
+            <div class="text-slate-600 mt-0.5">${item.rationale}</div>
+          </div>
+        `;
+      });
+
+      clozeScore = correct;
+      document.getElementById('cloze-score-pill').textContent = `Score: ${correct} / 12`;
+      document.getElementById('cloze-rationale-card').classList.remove('hidden');
+      updateGlobalScoreboards();
+    }
+
+    function resetClozeAnswers() {
+      clozeItems.forEach(item => {
+        const sel = document.getElementById(`cloze-select-${item.id}`);
+        sel.value = '';
+        sel.className = 'px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 text-navy-900 font-semibold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500';
+      });
+      clozeScore = null;
+      document.getElementById('cloze-score-pill').textContent = 'Score: — / 12';
+      document.getElementById('cloze-rationale-card').classList.add('hidden');
+      updateGlobalScoreboards();
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. STEP 4: MCQS & REWRITING TASKS
+    // -------------------------------------------------------------------------
+    function renderStep4MCQs() {
+      const container = document.getElementById('mcq-container');
+      container.innerHTML = step4MCQs.map((q, idx) => `
+        <div id="mcq-card-${q.id}" class="p-5 rounded-xl border border-slate-200 bg-slate-50/40 space-y-3.5 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded">
+              Question ${idx + 1} • ${q.category}
+            </span>
+            <span id="mcq-status-${q.id}" class="text-xs font-bold"></span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-navy-900 leading-snug">${q.question}</p>
+          <div class="space-y-2">
+            ${q.options.map((opt, optIdx) => `
+              <label class="flex items-start gap-3 p-3 rounded-lg bg-white border border-slate-200 hover:border-blue-400 cursor-pointer transition">
+                <input type="radio" name="${q.id}" value="${optIdx}" class="mt-0.5 w-4 h-4 text-navy-900 border-slate-300 focus:ring-navy-900" />
+                <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="mcq-rationale-${q.id}" class="hidden p-3.5 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkPart4A() {
+      let correct = 0;
+      step4MCQs.forEach(q => {
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        const card = document.getElementById(`mcq-card-${q.id}`);
+        const status = document.getElementById(`mcq-status-${q.id}`);
+        const rationaleBox = document.getElementById(`mcq-rationale-${q.id}`);
+
+        const chosenIdx = selected ? parseInt(selected.value, 10) : -1;
+        const isRight = chosenIdx === q.correctIndex;
+        if (isRight) correct++;
+
+        card.classList.remove('border-slate-200', 'border-emerald-400', 'border-rose-400', 'bg-slate-50/40', 'bg-emerald-50/30', 'bg-rose-50/30');
+        if (isRight) {
+          card.classList.add('border-emerald-400', 'bg-emerald-50/30');
+          status.innerHTML = `<span class="text-emerald-700">✓ Correct</span>`;
+        } else {
+          card.classList.add('border-rose-400', 'bg-rose-50/30');
+          status.innerHTML = `<span class="text-rose-700">✕ Incorrect</span>`;
+        }
+
+        rationaleBox.classList.remove('hidden');
+        rationaleBox.innerHTML = `
+          <div class="font-bold text-navy-900 mb-1">Correct Answer: ${q.options[q.correctIndex]}</div>
+          <div>${q.rationale}</div>
+        `;
+      });
+
+      step4MCQScore = correct;
+      updateGlobalScoreboards();
+
+      const fb = document.getElementById('part4a-feedback');
+      fb.innerHTML = correct === 8
+        ? `<span class="text-emerald-700">Outstanding! 8 / 8 on Comprehension &amp; Tone Analysis.</span>`
+        : `<span class="text-amber-700">Score: ${correct} / 8. Review the analytical rationales above.</span>`;
+    }
+
+    function resetPart4A() {
+      step4MCQs.forEach(q => {
+        document.querySelectorAll(`input[name="${q.id}"]`).forEach(r => r.checked = false);
+        const card = document.getElementById(`mcq-card-${q.id}`);
+        card.className = 'p-5 rounded-xl border border-slate-200 bg-slate-50/40 space-y-3.5 transition';
+        document.getElementById(`mcq-status-${q.id}`).textContent = '';
+        document.getElementById(`mcq-rationale-${q.id}`).classList.add('hidden');
+      });
+      step4MCQScore = null;
+      document.getElementById('part4a-feedback').textContent = '';
+      updateGlobalScoreboards();
+    }
+
+    function renderRewritingTasks() {
+      const container = document.getElementById('rewriting-tasks-container');
+      container.innerHTML = rewritingTasks.map(task => `
+        <div class="p-5 sm:p-6 rounded-xl border border-slate-200 bg-slate-50/50 space-y-4">
+          <div>
+            <h4 class="text-base font-bold text-navy-900">${task.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">${task.instruction}</p>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-white border-l-4 border-amber-500 border-y border-r border-slate-200 text-xs sm:text-sm font-medium text-slate-800">
+            ${task.sourcePrompt}
+          </div>
+
+          <div>
+            <label for="textarea-${task.id}" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              Your Executive Revision / Analysis
+            </label>
+            <textarea id="textarea-${task.id}" rows="3" placeholder="Draft your diplomatic version or analysis here..." class="w-full rounded-lg border border-slate-300 bg-white p-3 text-xs sm:text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <button type="button" onclick="toggleModelResponse('${task.id}')" id="btn-model-${task.id}" class="px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-semibold transition">
+              Reveal Model Response &amp; Key Hedging Devices
+            </button>
+          </div>
+
+          <div id="model-box-${task.id}" class="hidden p-4 rounded-xl bg-white border border-emerald-200 space-y-3 shadow-sm">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Model Executive Response</div>
+              <p class="text-xs sm:text-sm font-serif text-navy-900 leading-relaxed bg-emerald-50/50 p-3 rounded-lg border border-emerald-100">
+                ${task.modelResponse}
+              </p>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Key Modals &amp; Hedging Devices Applied</div>
+              <ul class="space-y-1 text-xs text-slate-700 list-disc list-inside">
+                ${task.devicesUsed.map(d => `<li>${d}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleModelResponse(taskId) {
+      const box = document.getElementById(`model-box-${taskId}`);
+      const btn = document.getElementById(`btn-model-${taskId}`);
+      if (box.classList.contains('hidden')) {
+        box.classList.remove('hidden');
+        btn.textContent = 'Hide Model Response';
+      } else {
+        box.classList.add('hidden');
+        btn.textContent = 'Reveal Model Response & Key Hedging Devices';
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. INITIALIZATION ON PAGE LOAD
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      filterStudyCards('all');
+      renderPart2A();
+      renderPart2B(false);
+      renderMemoContent();
+      renderStep4MCQs();
+      renderRewritingTasks();
+      goToStep(1);
+    });
+  </script>
+</body>
+</html>
