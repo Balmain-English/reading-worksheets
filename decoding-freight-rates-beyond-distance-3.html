@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Decoding Freight Rates: Beyond Distance – B2 ESL worksheet</title>
+<style>
+:root{
+  --bg:#f3f6fb; --surface:#ffffff; --surface-2:#f7f9fc; --border:#e1e7ef; --text:#0f172a; --muted:#5b6b82;
+  --primary:#2563eb; --primary-600:#1d4ed8; --primary-soft:#e8f0fe; --on-primary:#ffffff; --accent:#0d9488;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b91c1c; --bad-soft:#fdecec; --warn:#a16207; --warn-soft:#fff4d6;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.07); --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#101826; --surface:#182235; --surface-2:#1d2940; --border:#2b3a56; --text:#e8edf6; --muted:#9db0cc;
+  --primary:#7aa7ff; --primary-600:#9bbcff; --primary-soft:#1f3057; --on-primary:#0b1220; --accent:#2dd4bf;
+  --ok:#4ade80; --ok-soft:#12301f; --bad:#f87171; --bad-soft:#3a1b1f; --warn:#fbbf24; --warn-soft:#3a2d12;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .05s}
+.btn:hover:not(:disabled){background:var(--surface-2);border-color:color-mix(in srgb,var(--primary) 40%,var(--border))}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn-primary:hover:not(:disabled){background:var(--primary-600);border-color:var(--primary-600)}
+.btn-sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
+.btn[aria-pressed="true"]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* ----- worksheet ----- */
+.ws{max-width:900px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.ws-bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,var(--primary-soft),var(--surface) 70%)}
+.hero h1{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+.hero .lead{color:var(--muted);margin-top:8px;font-size:1.02rem}
+.hero .src{margin-top:12px;font-size:12.5px;color:var(--muted);word-break:break-all}
+.hero .src a{color:var(--primary)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-size:11.5px;font-weight:700;letter-spacing:.05em}
+.badge-warn{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.name-line{margin-top:14px;display:none;gap:40px}
+.sec-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.sec-n{flex:none;width:34px;height:34px;border-radius:11px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:800}
+.sec-h h2{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+h3.mini{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.topic{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:14px 16px}
+.topic-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--primary)}
+.topic p{margin-top:4px}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:var(--text)}
+.chip:hover{background:var(--primary-soft);border-color:var(--primary)}
+textarea.notes,.blank-in{width:100%;border:1px solid var(--border);background:var(--surface-2);border-radius:11px;padding:10px 12px;resize:vertical}
+textarea.notes:focus,.blank-in:focus{outline:none;border-color:var(--primary);background:var(--surface)}
+.print-only{display:none}
+
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.fc-wrap{position:relative}
+.fc{display:block;width:100%;height:190px;padding:0;border:0;background:none;perspective:1000px;cursor:pointer;text-align:left}
+.fc-in{display:block;position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.fc-front{border-top:4px solid var(--primary)}
+.fc-back{transform:rotateY(180deg);border-top:4px solid var(--accent);background:var(--surface)}
+.fc:hover .fc-face{border-color:var(--primary)}
+.pos{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:1px 8px;border-radius:6px}
+.fc-term{display:block;font-size:1.15rem;font-weight:700;margin-top:10px;line-height:1.25}
+.fc-ph{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.fc-hint{font-size:11.5px;color:var(--primary);font-weight:600}
+.fc-def{display:block;font-size:13.5px;line-height:1.4}
+.fc-ex{display:block;font-size:12.5px;font-style:italic;color:var(--muted);margin-top:8px}
+.fc-lab{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);display:block;margin-bottom:3px}
+.fc-speak{position:absolute;top:10px;right:10px;border:1px solid var(--border);background:var(--surface);border-radius:9px;width:32px;height:32px;cursor:pointer;display:grid;place-items:center;font-size:14px;z-index:2}
+.fc-speak:hover{background:var(--primary-soft)}
+table.vtable{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
+.vtable th,.vtable td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bank span{background:var(--primary-soft);color:var(--primary);border-radius:8px;padding:3px 11px;font-weight:600;font-size:13px}
+.bq{padding:14px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:13px;margin-bottom:10px}
+.bq-row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.blank-in{width:auto;flex:1 1 180px;max-width:300px;resize:none;padding:7px 11px}
+.blank{display:inline-block;min-width:110px;border-bottom:2px solid var(--muted);margin:0 3px}
+.res{font-weight:700;font-size:13px}
+.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.key-ans{display:none;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:3px 10px;border-radius:8px;width:fit-content}
+.show-key .key-ans{display:block}
+
+.srcbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:13px}
+.srcbox p{flex:1 1 240px}
+
+.q{padding:18px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;margin-bottom:12px}
+.q-t{font-weight:700;margin-bottom:12px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;padding:9px 12px;border:1.5px solid var(--border);background:var(--surface);border-radius:11px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--primary)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt-l{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface-2);border:1.5px solid var(--border)}
+.opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.opt:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--primary) 45%,transparent)}
+.opt.good{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.opt.bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.show-key .opt.is-correct{border-color:var(--ok);background:var(--ok-soft)}
+.tf-row{display:flex;gap:8px;flex-wrap:wrap}
+.tf-row .opt{margin-bottom:0;flex:1 1 120px}
+.fb{display:none;margin-top:10px;font-size:13.5px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px dashed var(--border)}
+.q.answered .fb,.show-key .fb{display:block}
+.fb-res{font-weight:700;margin-right:6px}
+.fb-res.ok{color:var(--ok)}.fb-res.bad{color:var(--bad)}
+.fb .key-ans{margin:0 8px 0 0}
+.show-key .fb .key-ans{display:inline-block}
+.persona{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.persona-h{display:flex;gap:10px;align-items:center;font-weight:700}
+.persona-h .ic{font-size:1.5rem}
+.persona .pr{font-style:italic;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+
+@media print{
+  html,html[data-theme="dark"]{--bg:#fff;--surface:#fff;--surface-2:#fff;--border:#cbd5e1;--text:#000;--muted:#334155;--primary:#1e3a8a;--primary-soft:#fff;--on-primary:#fff;--shadow:none;--ok:#166534;--ok-soft:#fff;--bad:#991b1b;--bad-soft:#fff;--warn:#92400e;--warn-soft:#fff;--accent:#0f766e}
+  body{background:#fff;font-size:12px}
+  .no-print{display:none!important}
+  .print-only{display:block!important}
+  table.print-only{display:table!important}
+  .name-line{display:flex!important}
+  .ws{max-width:none;padding:0;gap:12px}
+  .card{box-shadow:none;break-inside:avoid;padding:14px;border-radius:8px}
+  .hero{background:#fff}
+  .badge{background:#fff;color:#000;border:1px solid #000}
+  .topic,.persona,.q,.bq{break-inside:avoid}
+  textarea.notes{border:1px solid #94a3b8;min-height:90px;resize:none}
+  .opt{padding:4px 8px;margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+<div id="ws"></div>
+<script>
+function createWorksheet(root, d, opts) {
+  opts = opts || {};
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var norm = function (s) {
+    return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\s'-]/g, '').replace(/\s+/g, ' ').trim();
+  };
+  var L = 'ABCDEFGH';
+  var n = 0;
+  var head = function (t, sub) {
+    n += 1;
+    return '<div class="sec-h"><span class="sec-n">' + n + '</span><div><h2>' + esc(t) + '</h2>' +
+      (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div></div>';
+  };
+  var srcOk = /^https?:\/\/[^\s<>"']+$/i.test(d.sourceUrl || '');
+  var srcUrl = srcOk ? d.sourceUrl : '';
+  var h = '';
+
+  /* one renderer for multiple-choice and True/False/Not given */
+  var questionHtml = function (list, prefix, tf) {
+    return list.map(function (q, i) {
+      var optsHtml = q.options.map(function (o, j) {
+        var lab = tf ? '' : '<span class="opt-l">' + L[j] + '</span>';
+        return '<label class="opt' + (j === q.correct ? ' is-correct' : '') + '"><input type="radio" name="' + prefix + i + '" value="' + j + '">' +
+          lab + '<span>' + esc(o) + '</span></label>';
+      }).join('');
+      var ansLabel = tf ? q.options[q.correct] : L[q.correct];
+      return '<div class="q" data-correct="' + q.correct + '" data-tf="' + (tf ? '1' : '') + '"><p class="q-t">' + (i + 1) + '. ' + esc(q.question) + '</p>' +
+        (tf ? '<div class="tf-row">' + optsHtml + '</div>' : optsHtml) +
+        '<div class="fb"><span class="fb-res"></span><span class="key-ans">Answer: ' + esc(ansLabel) + '</span>' + esc(q.explanation) + '</div></div>';
+    }).join('');
+  };
+
+  h += '<div class="ws-bar no-print">' +
+    '<button type="button" class="btn" data-act="key" aria-pressed="false">🔑 Answer key: Off</button>' +
+    '<button type="button" class="btn" data-act="print">🖨 Print / PDF</button></div>';
+
+  h += '<header class="card hero"><div><span class="badge">CEFR ' + esc(d.cefrLevel) + '</span>' +
+    (d.demo ? ' <span class="badge badge-warn">Demo content</span>' : '') + '</div>' +
+    '<h1>' + esc(d.title) + '</h1>' +
+    (d.subtitle ? '<p class="lead">' + esc(d.subtitle) + '</p>' : '') +
+    '<div class="name-line print-only"><span>Name: ____________________</span><span>Date: ____________</span></div>' +
+    (srcUrl ? '<p class="src"><span class="print-only">Article: </span><a class="no-print" href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(srcUrl) + '</a><span class="print-only">' + esc(srcUrl) + '</span></p>' : '') +
+    '</header>';
+
+  if (d.warmup) {
+    h += '<section class="card">' + head('Warm-up & discussion', 'Talk about these topics before you read the article.') +
+      '<div class="grid3">' + d.warmup.questions.map(function (q, i) {
+        return '<div class="topic"><span class="topic-l">Topic ' + L[i] + '</span><p>' + esc(q) + '</p></div>';
+      }).join('') + '</div>' +
+      '<div class="starters no-print" role="group" aria-label="Sentence starters">' + d.warmup.starters.map(function (s) {
+        return '<button type="button" class="chip" data-starter="' + esc(s) + '">+ ' + esc(s) + '</button>';
+      }).join('') + '</div>' +
+      '<p class="print-only" style="margin:10px 0"><b>Useful phrases:</b> ' + esc(d.warmup.starters.join('  •  ')) + '</p>' +
+      '<textarea class="notes" rows="3" aria-label="Discussion notes" placeholder="Write your ideas here…"></textarea></section>';
+  }
+
+  if (d.vocab) {
+    h += '<section class="card">' + head('Key vocabulary', 'Click a card to see the meaning. Use 🔊 to hear the word.');
+    h += '<div class="fc-grid no-print">' + d.vocab.list.map(function (v) {
+      return '<div class="fc-wrap"><button type="button" class="fc" data-flip aria-pressed="false" aria-label="Flip card: ' + esc(v.term) + '">' +
+        '<span class="fc-in"><span class="fc-face fc-front"><span><span class="pos">' + esc(v.partOfSpeech) + '</span>' +
+        '<span class="fc-term">' + esc(v.term) + '</span><span class="fc-ph">' + esc(v.phonetic) + '</span></span>' +
+        '<span class="fc-hint">Tap to flip ➔</span></span>' +
+        '<span class="fc-face fc-back"><span><span class="fc-lab">Meaning</span><span class="fc-def">' + esc(v.definition) + '</span></span>' +
+        '<span class="fc-ex">“' + esc(v.example) + '”</span></span></span></button>' +
+        '<button type="button" class="fc-speak" data-speak="' + esc(v.term) + '" aria-label="Pronounce ' + esc(v.term) + '">🔊</button></div>';
+    }).join('') + '</div>';
+    h += '<table class="vtable print-only"><thead><tr><th>Word</th><th>Type</th><th>Meaning</th><th>Example</th></tr></thead><tbody>' +
+      d.vocab.list.map(function (v) {
+        return '<tr><td><b>' + esc(v.term) + '</b><br>' + esc(v.phonetic) + '</td><td>' + esc(v.partOfSpeech) + '</td><td>' + esc(v.definition) + '</td><td><i>' + esc(v.example) + '</i></td></tr>';
+      }).join('') + '</tbody></table>';
+    if (d.vocab.quiz.length) {
+      var bank = d.vocab.quiz.map(function (q) { return q.answer; }).sort(function (a, b) { return a.toLowerCase().localeCompare(b.toLowerCase()); });
+      h += '<h3 class="mini">Fill in the blanks</h3><div class="bank" aria-label="Word bank">' +
+        bank.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
+      h += d.vocab.quiz.map(function (q, i) {
+        return '<div class="bq" data-answer="' + esc(q.answer) + '"><p><b>' + (i + 1) + '.</b> ' +
+          esc(q.sentence).replace(/_{2,}/g, '<span class="blank"></span>') + '</p>' +
+          '<div class="bq-row no-print"><input class="blank-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer for sentence ' + (i + 1) + '" placeholder="Type the word…">' +
+          '<button type="button" class="btn btn-sm btn-primary" data-check>Check</button><span class="res" aria-live="polite"></span></div>' +
+          '<p class="key-ans">Answer: ' + esc(q.answer) + '</p></div>';
+      }).join('');
+    }
+    h += '</section>';
+  }
+
+  if (d.comprehension) {
+    h += '<section class="card">' + head('Comprehension', 'Read the article, then choose the best answer.') +
+      (srcUrl ? '<div class="srcbox no-print" style="margin-bottom:14px"><p>📰 Read the article first, then answer the questions.</p><a class="btn btn-sm" href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">Open article ↗</a></div>' : '') +
+      questionHtml(d.comprehension, 'mcq', false) + '</section>';
+  }
+
+  if (d.tfng) {
+    h += '<section class="card">' + head('True, False or Not given?', 'Decide if each statement matches the article. Choose “Not given” if the article does not say.') +
+      questionHtml(d.tfng, 'tf', true) + '</section>';
+  }
+
+  if (d.debrief) {
+    h += '<section class="card">' + head('Role-play & reflection', 'Pick a role and answer from that person’s point of view.') +
+      '<div class="grid2">' + d.debrief.personas.map(function (p) {
+        return '<div class="persona"><div class="persona-h"><span class="ic" aria-hidden="true">' + esc(p.icon) + '</span><span>' + esc(p.name) + '</span></div>' +
+          '<p class="pr">“' + esc(p.prompt) + '”</p>' +
+          '<textarea class="notes" rows="3" aria-label="Response as ' + esc(p.name) + '" placeholder="Write your response…"></textarea></div>';
+      }).join('') + '</div></section>';
+  }
+
+  root.innerHTML = '<div class="ws">' + h + '</div>';
+  var ws = root.querySelector('.ws');
+
+  function setKey(on) {
+    ws.classList.toggle('show-key', on);
+    var b = root.querySelector('[data-act="key"]');
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = '🔑 Answer key: ' + (on ? 'On' : 'Off'); }
+  }
+  function checkBlank(bq) {
+    var inp = bq.querySelector('.blank-in'), res = bq.querySelector('.res');
+    var v = norm(inp.value);
+    if (!v) { res.className = 'res'; res.textContent = ''; inp.focus(); return; }
+    var ok = v === norm(bq.getAttribute('data-answer'));
+    res.className = 'res ' + (ok ? 'ok' : 'bad');
+    res.textContent = ok ? '✓ Correct!' : '✗ Not quite, try again';
+  }
+  root.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-act],[data-flip],[data-speak],[data-starter],[data-check]') : null;
+    if (!t || !root.contains(t)) return;
+    if (t.hasAttribute('data-act')) {
+      if (t.getAttribute('data-act') === 'key') setKey(!ws.classList.contains('show-key'));
+      else window.print();
+    } else if (t.hasAttribute('data-flip')) {
+      t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    } else if (t.hasAttribute('data-speak')) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(t.getAttribute('data-speak'));
+        u.lang = 'en-GB'; u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    } else if (t.hasAttribute('data-starter')) {
+      var sec = t.closest('section');
+      var ta = sec ? sec.querySelector('textarea.notes') : null;
+      if (ta) {
+        ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + t.getAttribute('data-starter') + ' ';
+        ta.focus();
+      }
+    } else if (t.hasAttribute('data-check')) {
+      checkBlank(t.closest('.bq'));
+    }
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('blank-in')) {
+      e.preventDefault();
+      checkBlank(e.target.closest('.bq'));
+    }
+  });
+  root.addEventListener('change', function (e) {
+    var r = e.target;
+    if (!r || r.type !== 'radio') return;
+    var q = r.closest('.q');
+    if (!q) return;
+    var tf = q.getAttribute('data-tf') === '1';
+    var correct = parseInt(q.getAttribute('data-correct'), 10), picked = parseInt(r.value, 10);
+    var opts = q.querySelectorAll('.opt');
+    for (var i = 0; i < opts.length; i++) opts[i].classList.remove('good', 'bad');
+    opts[picked].classList.add(picked === correct ? 'good' : 'bad');
+    if (picked !== correct) opts[correct].classList.add('good');
+    q.classList.add('answered');
+    var res = q.querySelector('.fb-res');
+    res.className = 'fb-res ' + (picked === correct ? 'ok' : 'bad');
+    var right = tf ? opts[correct].textContent.trim() : L[correct];
+    res.textContent = picked === correct ? '✓ Correct!' : '✗ The answer is ' + right + '.';
+  });
+  return { setKey: setKey };
+}
+createWorksheet(document.getElementById("ws"), {"title":"Decoding Freight Rates: Beyond Distance","subtitle":"Discover why shipping costs depend on trade routes, infrastructure, and volume rather than simple mileage.","cefrLevel":"B2","sourceUrl":"","warmup":{"questions":["Why do you think shipping goods a very long distance can sometimes be surprisingly cheap?","What challenges might a company face when sending products to a port with poor local infrastructure?","How does the popularity of a specific trade route influence the prices charged by carriers?"],"starters":["In my experience, transport costs usually depend on...","I would assume that sending products further away always means...","When evaluating shipping expenses, companies also need to consider..."]},"vocab":{"list":[{"term":"freight rates","partOfSpeech":"noun phrase","phonetic":"/freɪt reɪts/","definition":"The official prices charged by transport companies for moving goods by sea, air, or land.","example":"The company adjusted its product prices after a sudden increase in freight rates."},{"term":"fixed costs","partOfSpeech":"noun phrase","phonetic":"/fɪkst kɒsts/","definition":"Expenses that remain the same regardless of how far or how much product is transported.","example":"Handling and documentation fees act as fixed costs at the beginning of any journey."},{"term":"balance of trade","partOfSpeech":"noun phrase","phonetic":"/ˈbæləns əv treɪd/","definition":"The comparison between the volume of goods exported out of and imported into a country or region.","example":"An uneven balance of trade often forces carriers to transport empty containers back home."},{"term":"congestion surcharges","partOfSpeech":"noun phrase","phonetic":"/kənˈdʒestʃən ˈsɜːtʃɑːdʒɪz/","definition":"Extra fees added by carriers when ships or ports experience delays due to heavy traffic.","example":"The ship had to wait days to dock, resulting in hefty congestion surcharges."},{"term":"volumetric weight","partOfSpeech":"noun phrase","phonetic":"/ˌvɒljuˈmetrɪk weɪt/","definition":"A calculation of a package's size rather than its actual weight used to determine air transport pricing.","example":"Even though the box of pillows was very light, its high volumetric weight increased the shipping fee."},{"term":"stopover","partOfSpeech":"noun","phonetic":"/ˈstɒpˌəʊvə/","definition":"A scheduled break or transfer during a journey, often adding extra handling and time.","example":"Cargo heading to the smaller regional airport had to make a stopover at a major hub."},{"term":"feeder ship","partOfSpeech":"noun phrase","phonetic":"/ˈfiːdə ʃɪp/","definition":"A smaller vessel used to transfer goods from major ports to smaller destinations.","example":"Because large vessels cannot enter the shallow port, a feeder ship was required for final delivery."},{"term":"chargeable weight","partOfSpeech":"noun phrase","phonetic":"/ˈtʃɑːdʒəbl weɪt/","definition":"The final weight used by airlines to calculate shipping costs, taking the greater of actual or volumetric weight.","example":"The airline based the final invoice on the chargeable weight of the bulky cargo."}],"quiz":[{"sentence":"The logistics manager was surprised to see how much the ___ had risen for the main maritime route.","answer":"freight rates"},{"sentence":"Terminal handling and customs clearance are examples of ___ that do not change based on journey length.","answer":"fixed costs"},{"sentence":"Because the ___ was completely skewed, many cargo ships had to return empty.","answer":"balance of trade"},{"sentence":"Delays at the crowded terminal meant the shipping line had to apply ___ to the final bill.","answer":"congestion surcharges"},{"sentence":"The airline calculated the price based on ___ rather than the scale of the physical mass.","answer":"volumetric weight"},{"sentence":"Cargo destined for the remote island had to be transferred onto a ___ at the regional terminal.","answer":"feeder ship"}]},"comprehension":[{"question":"According to the text, why does distance alone fail to determine shipping costs?","options":["Fuel prices change constantly during a voyage.","Initial and final handling costs make up a large, unchanging share of the total price.","Government regulations restrict how much carriers can charge per kilometer.","Long journeys always require special insurance policies."],"correct":1,"explanation":"The text notes that a huge portion of the expense occurs at the beginning and end of the journey, staying the same regardless of distance."},{"question":"What is the primary advantage of major trade routes for shippers?","options":["They offer more carrier competition and frequent departures.","They completely eliminate all customs procedures.","They are entirely free from political risks and security threats.","They only use small vessels to ensure direct delivery."],"correct":0,"explanation":"Major routes are served by many lines and large vessels, giving shippers greater negotiating power and choice due to fierce competition."},{"question":"Why might shipping rates from Europe to Asia sometimes be unexpectedly low?","options":["European governments subsidize all export shipping lanes.","Carriers prefer earning a small amount on empty return trips rather than nothing.","European goods are significantly lighter than Asian goods.","There is no demand for cargo space on the return journey."],"correct":1,"explanation":"Ships returning to Asia often have empty containers, so carriers lower prices to make some money on the return leg."},{"question":"How do poor port infrastructure and slow inland transport affect delivery?","options":["They reduce the volumetric weight of the cargo.","They guarantee free storage for temperature-sensitive products.","They cause delays, leading to congestion surcharges and higher final delivery expenses.","They completely remove the need for customs clearance."],"correct":2,"explanation":"Slow unloading and poor roads cause carriers to lose time, resulting in extra surcharges and elevated inland transport costs."},{"question":"How do airlines typically calculate the price for transporting cargo?","options":["By multiplying the distance in kilometers by a flat rate.","By charging exclusively for the actual physical weight of the box.","By taking the higher value between the actual weight and the volumetric weight.","By counting the exact number of items inside each container."],"correct":2,"explanation":"Airlines charge by chargeable weight, which is defined as the higher of the actual weight and the volumetric weight."}],"tfng":[{"question":"Terminal handling fees vary significantly depending on whether a container travels 3,000 or 12,000 kilometers.","options":["True","False","Not given"],"correct":1,"explanation":"The article states that these terminal and handling costs remain roughly the same regardless of the trip's length."},{"question":"Destinations with little trade volume are usually served by a single carrier or just a couple of them.","options":["True","False","Not given"],"correct":0,"explanation":"The text explains that places with low trade volumes may rely on only one or two carriers."},{"question":"Cosmetics products are strictly prohibited on all international air freight routes.","options":["True","False","Not given"],"correct":1,"explanation":"The article notes that items like perfumes are dangerous goods and not accepted by every airline, but it does not ban all cosmetics entirely from air transport."},{"question":"Security threats and conflict zones can force carriers to select longer routes, increasing fuel consumption.","options":["True","False","Not given"],"correct":0,"explanation":"Passing through a conflict area often leads carriers to take a longer way around, which raises fuel use."},{"question":"Air cargo transported in passenger aircraft is subject to different safety regulations than cargo sent on dedicated freighters.","options":["True","False","Not given"],"correct":2,"explanation":"The text mentions that air cargo travels in passenger plane bellies, but it does not compare their specific safety regulations."},{"question":"Many exporters mistakenly believe that freight prices always increase proportionally with distance.","options":["True","False","Not given"],"correct":0,"explanation":"The opening sentence notes that exporters often assume freight rates follow a simple rule based on distance, which is frequently untrue."}],"debrief":{"personas":[{"name":"Export Manager","icon":"📦","prompt":"How would you challenge a client who complains that your delivery quote to a distant market is too high?"},{"name":"Supply Chain Analyst","icon":"📊","prompt":"What key infrastructure and trade balance factors would you evaluate before selecting a new shipping hub?"},{"name":"Logistics Coordinator","icon":"🚢","prompt":"How do you manage the risks of unexpected port congestion and security surcharges on a complex route?"},{"name":"Air Freight Specialist","icon":"✈️","prompt":"What advice would you give a manufacturer whose bulky, lightweight products are resulting in unexpectedly high air transport bills?"}]}}, {});
+</script>
+</body>
+</html>
