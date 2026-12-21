@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>China&#39;s Tech Boom and Its Hidden Costs – B2 ESL worksheet</title>
+<style>
+:root{
+  --bg:#f3f6fb; --surface:#ffffff; --surface-2:#f7f9fc; --border:#e1e7ef; --text:#0f172a; --muted:#5b6b82;
+  --primary:#2563eb; --primary-600:#1d4ed8; --primary-soft:#e8f0fe; --on-primary:#ffffff; --accent:#0d9488;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b91c1c; --bad-soft:#fdecec; --warn:#a16207; --warn-soft:#fff4d6;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.07); --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#101826; --surface:#182235; --surface-2:#1d2940; --border:#2b3a56; --text:#e8edf6; --muted:#9db0cc;
+  --primary:#7aa7ff; --primary-600:#9bbcff; --primary-soft:#1f3057; --on-primary:#0b1220; --accent:#2dd4bf;
+  --ok:#4ade80; --ok-soft:#12301f; --bad:#f87171; --bad-soft:#3a1b1f; --warn:#fbbf24; --warn-soft:#3a2d12;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .05s}
+.btn:hover:not(:disabled){background:var(--surface-2);border-color:color-mix(in srgb,var(--primary) 40%,var(--border))}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn-primary:hover:not(:disabled){background:var(--primary-600);border-color:var(--primary-600)}
+.btn-sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
+.btn[aria-pressed="true"]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* ----- worksheet ----- */
+.ws{max-width:900px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.ws-bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,var(--primary-soft),var(--surface) 70%)}
+.hero h1{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+.hero .lead{color:var(--muted);margin-top:8px;font-size:1.02rem}
+.hero .src{margin-top:12px;font-size:12.5px;color:var(--muted);word-break:break-all}
+.hero .src a{color:var(--primary)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-size:11.5px;font-weight:700;letter-spacing:.05em}
+.badge-warn{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.name-line{margin-top:14px;display:none;gap:40px}
+.sec-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.sec-n{flex:none;width:34px;height:34px;border-radius:11px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:800}
+.sec-h h2{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+h3.mini{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.topic{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:14px 16px}
+.topic-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--primary)}
+.topic p{margin-top:4px}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:var(--text)}
+.chip:hover{background:var(--primary-soft);border-color:var(--primary)}
+textarea.notes,.blank-in{width:100%;border:1px solid var(--border);background:var(--surface-2);border-radius:11px;padding:10px 12px;resize:vertical}
+textarea.notes:focus,.blank-in:focus{outline:none;border-color:var(--primary);background:var(--surface)}
+.print-only{display:none}
+
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.fc-wrap{position:relative}
+.fc{display:block;width:100%;height:190px;padding:0;border:0;background:none;perspective:1000px;cursor:pointer;text-align:left}
+.fc-in{display:block;position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.fc-front{border-top:4px solid var(--primary)}
+.fc-back{transform:rotateY(180deg);border-top:4px solid var(--accent);background:var(--surface)}
+.fc:hover .fc-face{border-color:var(--primary)}
+.pos{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:1px 8px;border-radius:6px}
+.fc-term{display:block;font-size:1.15rem;font-weight:700;margin-top:10px;line-height:1.25}
+.fc-ph{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.fc-hint{font-size:11.5px;color:var(--primary);font-weight:600}
+.fc-def{display:block;font-size:13.5px;line-height:1.4}
+.fc-ex{display:block;font-size:12.5px;font-style:italic;color:var(--muted);margin-top:8px}
+.fc-lab{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);display:block;margin-bottom:3px}
+.fc-speak{position:absolute;top:10px;right:10px;border:1px solid var(--border);background:var(--surface);border-radius:9px;width:32px;height:32px;cursor:pointer;display:grid;place-items:center;font-size:14px;z-index:2}
+.fc-speak:hover{background:var(--primary-soft)}
+table.vtable{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
+.vtable th,.vtable td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bank span{background:var(--primary-soft);color:var(--primary);border-radius:8px;padding:3px 11px;font-weight:600;font-size:13px}
+.bq{padding:14px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:13px;margin-bottom:10px}
+.bq-row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.blank-in{width:auto;flex:1 1 180px;max-width:300px;resize:none;padding:7px 11px}
+.blank{display:inline-block;min-width:110px;border-bottom:2px solid var(--muted);margin:0 3px}
+.res{font-weight:700;font-size:13px}
+.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.key-ans{display:none;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:3px 10px;border-radius:8px;width:fit-content}
+.show-key .key-ans{display:block}
+
+.srcbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:13px}
+.srcbox p{flex:1 1 240px}
+
+.q{padding:18px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;margin-bottom:12px}
+.q-t{font-weight:700;margin-bottom:12px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;padding:9px 12px;border:1.5px solid var(--border);background:var(--surface);border-radius:11px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--primary)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt-l{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface-2);border:1.5px solid var(--border)}
+.opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.opt:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--primary) 45%,transparent)}
+.opt.good{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.opt.bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.show-key .opt.is-correct{border-color:var(--ok);background:var(--ok-soft)}
+.tf-row{display:flex;gap:8px;flex-wrap:wrap}
+.tf-row .opt{margin-bottom:0;flex:1 1 120px}
+.fb{display:none;margin-top:10px;font-size:13.5px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px dashed var(--border)}
+.q.answered .fb,.show-key .fb{display:block}
+.fb-res{font-weight:700;margin-right:6px}
+.fb-res.ok{color:var(--ok)}.fb-res.bad{color:var(--bad)}
+.fb .key-ans{margin:0 8px 0 0}
+.show-key .fb .key-ans{display:inline-block}
+.persona{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.persona-h{display:flex;gap:10px;align-items:center;font-weight:700}
+.persona-h .ic{font-size:1.5rem}
+.persona .pr{font-style:italic;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+
+.reading-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.reading-meta{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);padding:4px 11px;border-radius:999px}
+.reading-actions{display:flex;gap:8px;flex-wrap:wrap}
+.article-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:24px 26px}
+.article-title{font-size:clamp(1.18rem,2.6vw,1.42rem);font-weight:800;line-height:1.28;letter-spacing:-.015em;color:var(--text)}
+.article-byline{font-size:12.5px;color:var(--muted);margin-top:6px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.article-body p{font-size:15.5px;line-height:1.78;color:var(--text);margin-bottom:15px}
+.article-body p:last-child{margin-bottom:0}
+mark.vh{background:transparent;color:inherit;padding:0;border-radius:5px;transition:background .15s,color .15s}
+.reading-card.show-hl mark.vh{background:var(--primary-soft);color:var(--primary-600);font-weight:600;padding:1px 4px}
+@media (max-width:600px){.article-box{padding:18px 16px}.article-body p{font-size:15px;line-height:1.72}}
+
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+
+@media print{
+  html,html[data-theme="dark"]{--bg:#fff;--surface:#fff;--surface-2:#fff;--border:#cbd5e1;--text:#000;--muted:#334155;--primary:#1e3a8a;--primary-soft:#fff;--on-primary:#fff;--shadow:none;--ok:#166534;--ok-soft:#fff;--bad:#991b1b;--bad-soft:#fff;--warn:#92400e;--warn-soft:#fff;--accent:#0f766e}
+  body{background:#fff;font-size:12px}
+  .no-print{display:none!important}
+  .print-only{display:block!important}
+  table.print-only{display:table!important}
+  .name-line{display:flex!important}
+  .ws{max-width:none;padding:0;gap:12px}
+  .card{box-shadow:none;break-inside:avoid;padding:14px;border-radius:8px}
+  .reading-card{break-inside:auto}
+  .article-box{padding:12px 14px;border:1px solid #cbd5e1}
+  .article-title,.article-byline{break-after:avoid}
+  .article-byline{margin-bottom:10px;padding-bottom:8px}
+  .article-body p{font-size:11.5px;line-height:1.58;margin-bottom:9px;orphans:3;widows:3}
+  mark.vh{background:transparent!important;color:inherit!important;font-weight:inherit!important;padding:0!important}
+  .hero{background:#fff}
+  .badge{background:#fff;color:#000;border:1px solid #000}
+  .topic,.persona,.q,.bq{break-inside:avoid}
+  textarea.notes{border:1px solid #94a3b8;min-height:90px;resize:none}
+  .opt{padding:4px 8px;margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+<div id="ws"></div>
+<script>
+function createWorksheet(root, d, opts) {
+  opts = opts || {};
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var norm = function (s) {
+    return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\s'-]/g, '').replace(/\s+/g, ' ').trim();
+  };
+  var L = 'ABCDEFGH';
+  var n = 0;
+  var head = function (t, sub) {
+    n += 1;
+    return '<div class="sec-h"><span class="sec-n">' + n + '</span><div><h2>' + esc(t) + '</h2>' +
+      (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div></div>';
+  };
+  var srcOk = /^https?:\/\/[^\s<>"']+$/i.test(d.sourceUrl || '');
+  var srcUrl = srcOk ? d.sourceUrl : '';
+  var h = '';
+
+  /* one renderer for multiple-choice and True/False/Not given */
+  var questionHtml = function (list, prefix, tf) {
+    return list.map(function (q, i) {
+      var optsHtml = q.options.map(function (o, j) {
+        var lab = tf ? '' : '<span class="opt-l">' + L[j] + '</span>';
+        return '<label class="opt' + (j === q.correct ? ' is-correct' : '') + '"><input type="radio" name="' + prefix + i + '" value="' + j + '">' +
+          lab + '<span>' + esc(o) + '</span></label>';
+      }).join('');
+      var ansLabel = tf ? q.options[q.correct] : L[q.correct];
+      return '<div class="q" data-correct="' + q.correct + '" data-tf="' + (tf ? '1' : '') + '"><p class="q-t">' + (i + 1) + '. ' + esc(q.question) + '</p>' +
+        (tf ? '<div class="tf-row">' + optsHtml + '</div>' : optsHtml) +
+        '<div class="fb"><span class="fb-res"></span><span class="key-ans">Answer: ' + esc(ansLabel) + '</span>' + esc(q.explanation) + '</div></div>';
+    }).join('');
+  };
+
+  h += '<div class="ws-bar no-print">' +
+    '<button type="button" class="btn" data-act="key" aria-pressed="false">🔑 Answer key: Off</button>' +
+    '<button type="button" class="btn" data-act="print">🖨 Print / PDF</button></div>';
+
+  h += '<header class="card hero"><div><span class="badge">CEFR ' + esc(d.cefrLevel) + '</span>' +
+    (d.demo ? ' <span class="badge badge-warn">Demo content</span>' : '') + '</div>' +
+    '<h1>' + esc(d.title) + '</h1>' +
+    (d.subtitle ? '<p class="lead">' + esc(d.subtitle) + '</p>' : '') +
+    '<div class="name-line print-only"><span>Name: ____________________</span><span>Date: ____________</span></div>' +
+    (srcUrl ? '<p class="src"><span class="print-only">Article: </span><a class="no-print" href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(srcUrl) + '</a><span class="print-only">' + esc(srcUrl) + '</span></p>' : '') +
+    '</header>';
+
+  if (d.warmup) {
+    h += '<section class="card">' + head('Warm-up & discussion', 'Talk about these topics before you read the article.') +
+      '<div class="grid3">' + d.warmup.questions.map(function (q, i) {
+        return '<div class="topic"><span class="topic-l">Topic ' + L[i] + '</span><p>' + esc(q) + '</p></div>';
+      }).join('') + '</div>' +
+      '<div class="starters no-print" role="group" aria-label="Sentence starters">' + d.warmup.starters.map(function (s) {
+        return '<button type="button" class="chip" data-starter="' + esc(s) + '">+ ' + esc(s) + '</button>';
+      }).join('') + '</div>' +
+      '<p class="print-only" style="margin:10px 0"><b>Useful phrases:</b> ' + esc(d.warmup.starters.join('  •  ')) + '</p>' +
+      '<textarea class="notes" rows="3" aria-label="Discussion notes" placeholder="Write your ideas here…"></textarea></section>';
+  }
+
+  if (d.vocab) {
+    h += '<section class="card">' + head('Key vocabulary', 'Click a card to see the meaning. Use 🔊 to hear the word.');
+    h += '<div class="fc-grid no-print">' + d.vocab.list.map(function (v) {
+      return '<div class="fc-wrap"><button type="button" class="fc" data-flip aria-pressed="false" aria-label="Flip card: ' + esc(v.term) + '">' +
+        '<span class="fc-in"><span class="fc-face fc-front"><span><span class="pos">' + esc(v.partOfSpeech) + '</span>' +
+        '<span class="fc-term">' + esc(v.term) + '</span><span class="fc-ph">' + esc(v.phonetic) + '</span></span>' +
+        '<span class="fc-hint">Tap to flip ➔</span></span>' +
+        '<span class="fc-face fc-back"><span><span class="fc-lab">Meaning</span><span class="fc-def">' + esc(v.definition) + '</span></span>' +
+        '<span class="fc-ex">“' + esc(v.example) + '”</span></span></span></button>' +
+        '<button type="button" class="fc-speak" data-speak="' + esc(v.term) + '" aria-label="Pronounce ' + esc(v.term) + '">🔊</button></div>';
+    }).join('') + '</div>';
+    h += '<table class="vtable print-only"><thead><tr><th>Word</th><th>Type</th><th>Meaning</th><th>Example</th></tr></thead><tbody>' +
+      d.vocab.list.map(function (v) {
+        return '<tr><td><b>' + esc(v.term) + '</b><br>' + esc(v.phonetic) + '</td><td>' + esc(v.partOfSpeech) + '</td><td>' + esc(v.definition) + '</td><td><i>' + esc(v.example) + '</i></td></tr>';
+      }).join('') + '</tbody></table>';
+    if (d.vocab.quiz.length) {
+      var bank = d.vocab.quiz.map(function (q) { return q.answer; }).sort(function (a, b) { return a.toLowerCase().localeCompare(b.toLowerCase()); });
+      h += '<h3 class="mini">Fill in the blanks</h3><div class="bank" aria-label="Word bank">' +
+        bank.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
+      h += d.vocab.quiz.map(function (q, i) {
+        return '<div class="bq" data-answer="' + esc(q.answer) + '"><p><b>' + (i + 1) + '.</b> ' +
+          esc(q.sentence).replace(/_{2,}/g, '<span class="blank"></span>') + '</p>' +
+          '<div class="bq-row no-print"><input class="blank-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer for sentence ' + (i + 1) + '" placeholder="Type the word…">' +
+          '<button type="button" class="btn btn-sm btn-primary" data-check>Check</button><span class="res" aria-live="polite"></span></div>' +
+          '<p class="key-ans">Answer: ' + esc(q.answer) + '</p></div>';
+      }).join('');
+    }
+    h += '</section>';
+  }
+
+  if (d.reading && d.reading.paragraphs && d.reading.paragraphs.length) {
+    var rTerms = (d.vocab && d.vocab.list ? d.vocab.list.map(function (v) { return v.term; }) : [])
+      .filter(Boolean)
+      .sort(function (a, b) { return b.length - a.length; });
+    var rRegex = rTerms.length
+      ? new RegExp('\\b(' + rTerms.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\\b', 'gi')
+      : null;
+    var rWordCount = d.reading.paragraphs.join(' ').trim().split(/\s+/).filter(Boolean).length;
+    var formatPara = function (p) {
+      var safe = esc(p);
+      return rRegex ? safe.replace(rRegex, '<mark class="vh">$1</mark>') : safe;
+    };
+    h += '<section class="card reading-card">' +
+      head('Reading passage', 'Read the text carefully before answering the comprehension questions below.') +
+      '<div class="reading-bar">' +
+        '<span class="reading-meta">' + rWordCount + ' words · CEFR ' + esc(d.cefrLevel) + '</span>' +
+        '<div class="reading-actions no-print">' +
+          '<button type="button" class="btn btn-sm" data-act="hl" aria-pressed="false">✨ Highlight key terms: Off</button>' +
+          '<button type="button" class="btn btn-sm" data-act="read" aria-pressed="false">🔊 Read aloud</button>' +
+        '</div>' +
+      '</div>' +
+      '<article class="article-box">' +
+        (d.reading.title ? '<h3 class="article-title">' + esc(d.reading.title) + '</h3>' : '') +
+        (d.reading.byline ? '<p class="article-byline">' + esc(d.reading.byline) + '</p>' : '') +
+        '<div class="article-body">' + d.reading.paragraphs.map(function (p) {
+          return '<p>' + formatPara(p) + '</p>';
+        }).join('') + '</div>' +
+      '</article></section>';
+  }
+
+  if (d.comprehension) {
+    h += '<section class="card">' + head('Comprehension', 'Choose the best answer based on the reading passage above.') +
+      (srcUrl ? '<div class="srcbox no-print" style="margin-bottom:14px"><p>📰 Read the article first, then answer the questions.</p><a class="btn btn-sm" href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">Open article ↗</a></div>' : '') +
+      questionHtml(d.comprehension, 'mcq', false) + '</section>';
+  }
+
+  if (d.tfng) {
+    h += '<section class="card">' + head('True, False or Not given?', 'Decide if each statement matches the article. Choose “Not given” if the article does not say.') +
+      questionHtml(d.tfng, 'tf', true) + '</section>';
+  }
+
+  if (d.debrief) {
+    h += '<section class="card">' + head('Role-play & reflection', 'Pick a role and answer from that person’s point of view.') +
+      '<div class="grid2">' + d.debrief.personas.map(function (p) {
+        return '<div class="persona"><div class="persona-h"><span class="ic" aria-hidden="true">' + esc(p.icon) + '</span><span>' + esc(p.name) + '</span></div>' +
+          '<p class="pr">“' + esc(p.prompt) + '”</p>' +
+          '<textarea class="notes" rows="3" aria-label="Response as ' + esc(p.name) + '" placeholder="Write your response…"></textarea></div>';
+      }).join('') + '</div></section>';
+  }
+
+  root.innerHTML = '<div class="ws">' + h + '</div>';
+  var ws = root.querySelector('.ws');
+
+  function setKey(on) {
+    ws.classList.toggle('show-key', on);
+    var b = root.querySelector('[data-act="key"]');
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = '🔑 Answer key: ' + (on ? 'On' : 'Off'); }
+  }
+  var activeRead = null;
+  function resetReadBtn() {
+    var rb = root.querySelector('[data-act="read"]');
+    if (rb) { rb.setAttribute('aria-pressed', 'false'); rb.textContent = '🔊 Read aloud'; }
+  }
+  function checkBlank(bq) {
+    var inp = bq.querySelector('.blank-in'), res = bq.querySelector('.res');
+    var v = norm(inp.value);
+    if (!v) { res.className = 'res'; res.textContent = ''; inp.focus(); return; }
+    var ok = v === norm(bq.getAttribute('data-answer'));
+    res.className = 'res ' + (ok ? 'ok' : 'bad');
+    res.textContent = ok ? '✓ Correct!' : '✗ Not quite, try again';
+  }
+  root.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-act],[data-flip],[data-speak],[data-starter],[data-check]') : null;
+    if (!t || !root.contains(t)) return;
+    if (t.hasAttribute('data-act')) {
+      var act = t.getAttribute('data-act');
+      if (act === 'key') {
+        setKey(!ws.classList.contains('show-key'));
+      } else if (act === 'hl') {
+        var rc = root.querySelector('.reading-card');
+        if (rc) {
+          var on = rc.classList.toggle('show-hl');
+          t.setAttribute('aria-pressed', on ? 'true' : 'false');
+          t.textContent = '✨ Highlight key terms: ' + (on ? 'On' : 'Off');
+        }
+      } else if (act === 'read') {
+        if ('speechSynthesis' in window) {
+          if (t.getAttribute('aria-pressed') === 'true') {
+            activeRead = null;
+            window.speechSynthesis.cancel();
+            resetReadBtn();
+          } else {
+            window.speechSynthesis.cancel();
+            var fullText = (d.reading.title ? d.reading.title + '. ' : '') + d.reading.paragraphs.join(' ');
+            var ru = new SpeechSynthesisUtterance(fullText);
+            ru.lang = 'en-GB'; ru.rate = 0.95;
+            activeRead = ru;
+            ru.onend = ru.onerror = function () {
+              if (activeRead === ru) { activeRead = null; resetReadBtn(); }
+            };
+            t.setAttribute('aria-pressed', 'true');
+            t.textContent = '⏹ Stop audio';
+            window.speechSynthesis.speak(ru);
+          }
+        }
+      } else {
+        window.print();
+      }
+    } else if (t.hasAttribute('data-flip')) {
+      t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    } else if (t.hasAttribute('data-speak')) {
+      if ('speechSynthesis' in window) {
+        activeRead = null;
+        resetReadBtn();
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(t.getAttribute('data-speak'));
+        u.lang = 'en-GB'; u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    } else if (t.hasAttribute('data-starter')) {
+      var sec = t.closest('section');
+      var ta = sec ? sec.querySelector('textarea.notes') : null;
+      if (ta) {
+        ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + t.getAttribute('data-starter') + ' ';
+        ta.focus();
+      }
+    } else if (t.hasAttribute('data-check')) {
+      checkBlank(t.closest('.bq'));
+    }
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('blank-in')) {
+      e.preventDefault();
+      checkBlank(e.target.closest('.bq'));
+    }
+  });
+  root.addEventListener('change', function (e) {
+    var r = e.target;
+    if (!r || r.type !== 'radio') return;
+    var q = r.closest('.q');
+    if (!q) return;
+    var tf = q.getAttribute('data-tf') === '1';
+    var correct = parseInt(q.getAttribute('data-correct'), 10), picked = parseInt(r.value, 10);
+    var opts = q.querySelectorAll('.opt');
+    for (var i = 0; i < opts.length; i++) opts[i].classList.remove('good', 'bad');
+    opts[picked].classList.add(picked === correct ? 'good' : 'bad');
+    if (picked !== correct) opts[correct].classList.add('good');
+    q.classList.add('answered');
+    var res = q.querySelector('.fb-res');
+    res.className = 'fb-res ' + (picked === correct ? 'ok' : 'bad');
+    var right = tf ? opts[correct].textContent.trim() : L[correct];
+    res.textContent = picked === correct ? '✓ Correct!' : '✗ The answer is ' + right + '.';
+  });
+  return { setKey: setKey };
+}
+createWorksheet(document.getElementById("ws"), {"title":"China's Tech Boom and Its Hidden Costs","subtitle":"An examination of how state-led funding drives technological progress while triggering economic challenges.","cefrLevel":"B2","sourceUrl":"","warmup":{"questions":["In what ways can government intervention help or hinder new industries?","Can you name any modern technologies where Chinese companies currently lead the global market?","What problems might arise when a country produces more goods than consumers actually demand?"],"starters":["I believe that state funding is crucial because...","One potential downside of aggressive market competition is...","I think the greatest challenge for emerging tech sectors involves..."]},"vocab":{"list":[{"term":"innovation chain","partOfSpeech":"noun phrase","phonetic":"/ˌɪnəˈveɪʃn tʃeɪn/","definition":"A connected process linking scientific research, financial investment, and commercial businesses.","example":"The country strengthened its innovation chain to help researchers turn academic theories into profitable products."},{"term":"supply chains","partOfSpeech":"noun phrase","phonetic":"/səˈplaɪ tʃeɪnz/","definition":"The networks of organizations and resources required to manufacture and deliver products to buyers.","example":"Local authorities helped new manufacturers build reliable supply chains for their electronic components."},{"term":"overcapacity","partOfSpeech":"noun","phonetic":"/ˌəʊvəkəˈpæsəti/","definition":"A situation where the production of goods exceeds the actual market demand.","example":"Severe overcapacity in the solar panel sector caused prices and profit margins to drop sharply."},{"term":"involution","partOfSpeech":"noun","phonetic":"/ˌɪnvəˈluːʃn/","definition":"A state of exhausting, hyper-competitive struggle yielding increasingly diminishing returns.","example":"Many young professionals feel trapped in an endless cycle of involution within the corporate tech industry."},{"term":"momentum","partOfSpeech":"noun","phonetic":"/məˈmentəm/","definition":"The driving force or rate of progress that keeps a process moving forward.","example":"Without steady financial backing, the startup risked losing the momentum it had gained over the past year."},{"term":"subsidies","partOfSpeech":"noun","phonetic":"/ˈsʌbsɪdiz/","definition":"Financial grants provided by the government to support specific industries or economic activities.","example":"Heavy government subsidies allowed the electric vehicle sector to expand much faster than normal market conditions permitted."},{"term":"auctions","partOfSpeech":"noun","phonetic":"/ˈɔːkʃnz/","definition":"Public sales where items or rights are sold to the highest bidder.","example":"Research institutions often hold auctions so that tech companies can acquire new patent rights."},{"term":"restrictions","partOfSpeech":"noun","phonetic":"/rɪˈstrɪkʃnz/","definition":"Official rules or limitations that control or prevent certain activities or imports.","example":"New trade restrictions imposed by foreign nations made it harder for domestic firms to export hardware."}],"quiz":[{"sentence":"The government uses financial ___ to help emerging manufacturers compete globally.","answer":"subsidies"},{"sentence":"When too many firms enter the same market, it often leads to severe ___.","answer":"overcapacity"},{"sentence":"Universities sometimes hold ___ to sell their latest research patents to commercial buyers.","answer":"auctions"},{"sentence":"Foreign countries have started implementing trade ___ to limit imported technological goods.","answer":"restrictions"},{"sentence":"Without consistent financial backing, the project quickly lost its initial ___.","answer":"momentum"},{"sentence":"The connection between academic labs and private companies forms a vital ___.","answer":"innovation chain"}]},"reading":{"title":"From Research Lab to Factory Floor: China’s Innovation Machine and Its Hidden Costs","byline":"Original B2 reading passage written for this worksheet","paragraphs":["Over the past decade, China has built one of the world’s most ambitious state-led technology programs. The primary goal of this government-led innovation strategy is to turn scientific research into commercial products as quickly as possible. Across sectors ranging from electric vehicles and solar panels to robotics, electronics, and quantum technology, policymakers treat speed from laboratory to factory floor as a national priority, because academic papers alone do not create factories, skilled jobs, or technological self-reliance. To bridge that gap, Beijing and regional authorities have invested heavily in building a stronger innovation chain—a connected system linking scientific research, financial investment, and private businesses. Rather than waiting passively for discoveries to reach the market, public institutions actively encourage commercialization, and universities often hold auctions where companies bid openly to acquire newly patented technologies that might otherwise sit unused.","The city of Hefei offers an excellent example of how this system works in practice. Over recent years, municipal leaders there have invested public money directly in promising businesses and encouraged close cooperation between research institutions, local government, and private enterprises. Hardware startups in particular face heavy early risks, because bringing a physical product to market requires specialized testing spaces, reliable equipment, and trusted component makers. Take Theseus, a startup developing computer-vision sensors. Local authorities provided financial support and helped its founders establish the company in an industrial zone, giving them the facilities and early backing needed to grow while leaving day-to-day management decisions to the team. By connecting young firms to established local supply chains, cities like Hefei dramatically shorten the time required to move from a laboratory prototype to mass production.","That coordinated speed has given Chinese tech firms remarkable momentum. In consumer electronics and electric vehicles, domestic companies have scaled up far faster than many observers expected. For example, Xiaomi famously expanded beyond smartphones and developed its electric vehicle business in approximately three years—a pace that contrasts sharply with the much longer timelines typically seen among traditional carmakers. Similar dynamism is visible across clean-energy equipment and industrial automation. When engineers, designers, and parts suppliers work close together inside shared networks, companies can test new ideas rapidly, fix flaws within weeks, and improve product quality while pushing down retail prices for buyers.","Yet this rapid expansion carries significant hidden costs. Heavy government subsidies, which now account for about 2% of GDP, have continued pouring into favored industries even as private investment in new businesses has fallen considerably. Part of the problem comes from how the system rewards local ambition. When officials across dozens of provinces compete to back the exact same emerging sectors in search of growth and local employment, too many rival firms crowd into the same market at once. The result is severe overcapacity, a situation in which factories and companies produce more goods than customers actually want to buy. In solar panels and other green technologies, supply has already outpaced demand. In the electric vehicle industry, there are simply too many competing manufacturers, and as a result, most Chinese EV producers are not making a profit.","Inside the country, this intense crowding fuels a damaging cycle widely known as involution: an exhausting, hyper-competitive struggle in which businesses slash prices, extend working hours, and keep investing simply to avoid losing ground, even as profits steadily shrink. Instead of rewarding genuine efficiency, relentless price wars weaken company finances and deepen public debt at the local level when subsidized firms struggle to repay loans or generate expected tax revenues. Meanwhile, exporting surplus output to absorb excess production has become harder rather than easier. Some foreign governments are introducing restrictions on Chinese imports, adding tariffs and official barriers intended to protect their own domestic manufacturers and jobs from low-priced competition.","Together, these pressures raise tough questions about how far state-directed growth can go. Although China’s leadership has continued backing strategic technologies, President Xi Jinping may eventually have to reduce financial support for struggling sectors if mounting debt and wasted capacity keep rising. Pulling back too abruptly, however, carries serious risks of its own, since young firms and research labs still depend on steady funding to sustain early breakthroughs. Ultimately, China’s long-term success will depend less on sheer production speed and more on achieving a careful balance between public investment, private-sector competition, and genuine market demand. Without that balance, the very policies that fueled its tech boom could limit its future."]},"comprehension":[{"question":"What is the primary goal of China's government-led innovation strategy?","options":["To reduce the number of private businesses operating in tech sectors","To transform scientific research into marketable commercial products","To eliminate all foreign competition in robotics and electronics","To privatize all university laboratories across the country"],"correct":1,"explanation":"The text states that the strategy is designed to turn scientific research into commercial products."},{"question":"How did local authorities assist the company Theseus?","options":["By purchasing all of their manufactured computer-vision sensors","By providing financial backing and setting them up in an industrial zone","By taking over the management of their daily business operations","By sending foreign engineers to work in their laboratories"],"correct":1,"explanation":"The article mentions that the local government provided financial support and helped them establish a company in an industrial zone."},{"question":"What economic issue does the term 'overcapacity' describe in the text?","options":["Factories producing more goods than consumers actually wish to purchase","Companies hiring more workers than their offices can physically hold","The government spending more than two percent of GDP on research","Investors borrowing excessive amounts of money to fund startups"],"correct":0,"explanation":"Overcapacity is defined as happening when companies produce more goods than customers actually want to buy."},{"question":"Why is selling products internationally becoming more difficult for some Chinese firms?","options":["Shipping costs have risen exponentially across global trade routes","Foreign governments are introducing restrictions on incoming imports","International customers prefer older, traditional technologies","Domestic companies refuse to export any goods outside of Asia"],"correct":1,"explanation":"The passage notes that selling products internationally is harder because some foreign governments are introducing restrictions on Chinese imports."},{"question":"What does the author suggest is crucial for China's long-term success?","options":["Completely eliminating private sector involvement in technology","Balancing public investment, private-sector competition, and genuine demand","Stopping all research into electric vehicles and quantum technology","Relying solely on foreign investors to fund future innovations"],"correct":1,"explanation":"The conclusion states that long-term success depends on balancing public investment, private-sector competition, and genuine market demand."}],"tfng":[{"question":"The city of Hefei serves as a successful model for integrating research, local government, and private business.","options":["True","False","Not given"],"correct":0,"explanation":"The text notes Hefei is an excellent example of how this system works by investing in businesses and encouraging cooperation."},{"question":"Xiaomi required nearly a decade to successfully transition into building electric vehicles.","options":["True","False","Not given"],"correct":1,"explanation":"The article states that Xiaomi developed its electric vehicle business in approximately three years."},{"question":"Private investment in new businesses has dropped significantly while government spending remains high.","options":["True","False","Not given"],"correct":0,"explanation":"The text confirms that private investment in new businesses has fallen considerably while government subsidies account for about 2% of GDP."},{"question":"President Xi Jinping has already officially cancelled all funding programs for emerging technologies.","options":["True","False","Not given"],"correct":1,"explanation":"The article states he may eventually have to reduce support, not that he has already cancelled all funding programs."},{"question":"Most Chinese electric vehicle manufacturers are currently operating at a financial loss.","options":["True","False","Not given"],"correct":0,"explanation":"The text mentions there are too many competing manufacturers and that most Chinese EV producers are not making a profit."},{"question":"Foreign competitors plan to copy China's exact subsidy model within the next two years.","options":["True","False","Not given"],"correct":2,"explanation":"The source text does not mention any plans by foreign competitors to adopt China's specific subsidy model."}],"debrief":{"personas":[{"name":"Economic Analyst","icon":"📊","prompt":"Evaluate whether high national debt is an acceptable price to pay for rapid technological advancement."},{"name":"Tech Startup Founder","icon":"💡","prompt":"Explain how you would navigate a market affected by overcapacity and intense involution."},{"name":"Policy Maker","icon":"🏛️","prompt":"Discuss how you would restructure government subsidies to encourage genuine market demand rather than overproduction."},{"name":"International Trade Specialist","icon":"🌐","prompt":"Analyze the impact of foreign trade restrictions on the global expansion of emerging technology firms."}]}}, {});
+</script>
+</body>
+</html>
