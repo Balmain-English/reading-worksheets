@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Supermarket Cyber Crisis in Australia – B2 ESL worksheet</title>
+<style>
+:root{
+  --bg:#f3f6fb; --surface:#ffffff; --surface-2:#f7f9fc; --border:#e1e7ef; --text:#0f172a; --muted:#5b6b82;
+  --primary:#2563eb; --primary-600:#1d4ed8; --primary-soft:#e8f0fe; --on-primary:#ffffff; --accent:#0d9488;
+  --ok:#15803d; --ok-soft:#e7f6ec; --bad:#b91c1c; --bad-soft:#fdecec; --warn:#a16207; --warn-soft:#fff4d6;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.07); --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#101826; --surface:#182235; --surface-2:#1d2940; --border:#2b3a56; --text:#e8edf6; --muted:#9db0cc;
+  --primary:#7aa7ff; --primary-600:#9bbcff; --primary-soft:#1f3057; --on-primary:#0b1220; --accent:#2dd4bf;
+  --ok:#4ade80; --ok-soft:#12301f; --bad:#f87171; --bad-soft:#3a1b1f; --warn:#fbbf24; --warn-soft:#3a2d12;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,transform .05s}
+.btn:hover:not(:disabled){background:var(--surface-2);border-color:color-mix(in srgb,var(--primary) 40%,var(--border))}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn-primary:hover:not(:disabled){background:var(--primary-600);border-color:var(--primary-600)}
+.btn-sm{padding:6px 12px;font-size:12.5px;border-radius:9px}
+.btn[aria-pressed="true"]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+
+/* ----- worksheet ----- */
+.ws{max-width:900px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.ws-bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.card[id]{scroll-margin-top:16px}
+.hero{background:linear-gradient(135deg,var(--primary-soft),var(--surface) 70%)}
+.hero h1{font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+.hero .lead{color:var(--muted);margin-top:8px;font-size:1.02rem}
+.hero .src{margin-top:12px;font-size:12.5px;color:var(--muted);word-break:break-all}
+.hero .src a{color:var(--primary)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-size:11.5px;font-weight:700;letter-spacing:.05em}
+.badge-warn{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.name-line{margin-top:14px;display:none;gap:40px}
+.sec-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.sec-n{flex:none;width:34px;height:34px;border-radius:11px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:800}
+.sec-h h2{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+h3.mini{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.topic{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:14px 16px}
+.topic-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--primary)}
+.topic p{margin-top:4px}
+.starters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:var(--text)}
+.chip:hover{background:var(--primary-soft);border-color:var(--primary)}
+textarea.notes,.blank-in{width:100%;border:1px solid var(--border);background:var(--surface-2);border-radius:11px;padding:10px 12px;resize:vertical}
+textarea.notes:focus,.blank-in:focus{outline:none;border-color:var(--primary);background:var(--surface)}
+.print-only{display:none}
+
+/* ----- published-article reading card ----- */
+.art-card{border-top:4px solid var(--primary);padding:28px 34px 30px}
+.art-shell{max-width:68ch;margin:0 auto}
+.art-header{margin-bottom:22px}
+.art-kicker-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.art-pub{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.11em;color:var(--primary)}
+.art-meta-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.art-readtime{font-size:12px;color:var(--muted);font-weight:500}
+.art-tools{display:inline-flex;align-items:center;gap:4px}
+.art-tool{border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:7px;cursor:pointer;line-height:1.2;transition:background .15s,border-color .15s}
+.art-tool:hover:not(:disabled){background:var(--primary-soft);border-color:var(--primary)}
+.art-tool:disabled{opacity:.4;cursor:not-allowed}
+.art-tool[aria-pressed="true"]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.art-headline{font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;font-size:clamp(1.55rem,3.3vw,2.2rem);line-height:1.18;font-weight:700;letter-spacing:-.015em;color:var(--text)}
+.art-deck{font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;font-size:1.1rem;line-height:1.5;color:var(--muted);margin-top:12px}
+.art-byline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:10px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+.art-byline-main{font-weight:600;color:var(--text)}
+.art-byline a{color:var(--primary);font-weight:600;text-decoration:none}
+.art-byline a:hover{text-decoration:underline}
+
+.art-body{font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;font-size:1.05rem;line-height:1.76;color:var(--text)}
+.art-card[data-art-sz="0"] .art-body{font-size:.94rem}
+.art-card[data-art-sz="2"] .art-body{font-size:1.17rem}
+.art-card[data-art-sz="3"] .art-body{font-size:1.3rem}
+.art-card.art-sans .art-headline,.art-card.art-sans .art-deck,.art-card.art-sans .art-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+
+.art-prow{margin-bottom:1.18em}
+.art-pnum{display:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;font-weight:700;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;width:24px;height:22px;place-items:center;margin-top:.32em;user-select:none}
+.art-card.show-pnum .art-prow{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.art-card.show-pnum .art-pnum{display:grid}
+.art-p{margin:0;text-wrap:pretty}
+.art-card:not(.show-pnum) .art-lead-p::first-letter{float:left;font-size:3.25em;line-height:.84;padding:.05em .12em 0 0;font-weight:700;color:var(--primary)}
+.art-sub{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:1.08em;font-weight:800;line-height:1.32;letter-spacing:-.01em;margin:1.7em 0 .65em;color:var(--text)}
+.art-quote{margin:1.45em 0;padding:15px 20px;border-left:4px solid var(--primary);background:var(--surface-2);border-radius:0 12px 12px 0;font-style:italic;font-size:1.06em;line-height:1.58;color:var(--text)}
+.art-list{margin:0 0 1.25em;padding-left:1.45em}
+.art-list li{margin-bottom:.45em;padding-left:.2em}
+
+.art-end{margin-top:24px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.art-end-src{word-break:break-all;flex:1 1 240px}
+.art-end-src a{color:var(--primary)}
+.art-end-mark{display:inline-block;width:9px;height:9px;background:var(--primary);border-radius:2px;margin-right:8px;vertical-align:middle}
+.art-link-box{margin-top:18px;padding:18px 20px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.art-link-info{flex:1 1 260px;min-width:0}
+.art-link-info p{font-size:13.5px;color:var(--muted);line-height:1.45}
+.art-link-url{display:block;margin-top:6px;font-size:12px;color:var(--muted);word-break:break-all}
+
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.fc-wrap{position:relative}
+.fc{display:block;width:100%;height:190px;padding:0;border:0;background:none;perspective:1000px;cursor:pointer;text-align:left}
+.fc-in{display:block;position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc[aria-pressed="true"] .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.fc-front{border-top:4px solid var(--primary)}
+.fc-back{transform:rotateY(180deg);border-top:4px solid var(--accent);background:var(--surface)}
+.fc:hover .fc-face{border-color:var(--primary)}
+.pos{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:1px 8px;border-radius:6px}
+.fc-term{display:block;font-size:1.15rem;font-weight:700;margin-top:10px;line-height:1.25}
+.fc-ph{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.fc-hint{font-size:11.5px;color:var(--primary);font-weight:600}
+.fc-def{display:block;font-size:13.5px;line-height:1.4}
+.fc-ex{display:block;font-size:12.5px;font-style:italic;color:var(--muted);margin-top:8px}
+.fc-lab{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);display:block;margin-bottom:3px}
+.fc-speak{position:absolute;top:10px;right:10px;border:1px solid var(--border);background:var(--surface);border-radius:9px;width:32px;height:32px;cursor:pointer;display:grid;place-items:center;font-size:14px;z-index:2}
+.fc-speak:hover{background:var(--primary-soft)}
+table.vtable{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
+.vtable th,.vtable td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bank span{background:var(--primary-soft);color:var(--primary);border-radius:8px;padding:3px 11px;font-weight:600;font-size:13px}
+.bq{padding:14px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:13px;margin-bottom:10px}
+.bq-row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.blank-in{width:auto;flex:1 1 180px;max-width:300px;resize:none;padding:7px 11px}
+.blank{display:inline-block;min-width:110px;border-bottom:2px solid var(--muted);margin:0 3px}
+.res{font-weight:700;font-size:13px}
+.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.key-ans{display:none;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:3px 10px;border-radius:8px;width:fit-content}
+.show-key .key-ans{display:block}
+
+.srcbox{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:13px}
+.srcbox p{flex:1 1 220px;font-size:13.5px}
+.srcbox-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+.q{padding:18px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;margin-bottom:12px}
+.q-t{font-weight:700;margin-bottom:12px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;padding:9px 12px;border:1.5px solid var(--border);background:var(--surface);border-radius:11px;margin-bottom:8px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--primary)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt-l{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface-2);border:1.5px solid var(--border)}
+.opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.opt:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--primary) 45%,transparent)}
+.opt.good{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+.opt.bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.show-key .opt.is-correct{border-color:var(--ok);background:var(--ok-soft)}
+.tf-row{display:flex;gap:8px;flex-wrap:wrap}
+.tf-row .opt{margin-bottom:0;flex:1 1 120px}
+.fb{display:none;margin-top:10px;font-size:13.5px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px dashed var(--border)}
+.q.answered .fb,.show-key .fb{display:block}
+.fb-res{font-weight:700;margin-right:6px}
+.fb-res.ok{color:var(--ok)}.fb-res.bad{color:var(--bad)}
+.fb .key-ans{margin:0 8px 0 0}
+.show-key .fb .key-ans{display:inline-block}
+.persona{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.persona-h{display:flex;gap:10px;align-items:center;font-weight:700}
+.persona-h .ic{font-size:1.5rem}
+.persona .pr{font-style:italic;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+
+/* ----- worksheet style options (set as data-* attributes on .ws) ----- */
+.ws[data-pal="forest"]{--primary:#166534;--primary-600:#14532d;--primary-soft:#e7f6ec;--accent:#b45309}
+.ws[data-pal="sunset"]{--primary:#c2410c;--primary-600:#9a3412;--primary-soft:#fff1e6;--accent:#be185d}
+.ws[data-pal="berry"]{--primary:#7e22ce;--primary-600:#6b21a8;--primary-soft:#f3e8ff;--accent:#db2777}
+.ws[data-pal="ocean"]{--primary:#0e7490;--primary-600:#155e75;--primary-soft:#e0f7fb;--accent:#2563eb}
+.ws[data-pal="rose"]{--primary:#be123c;--primary-600:#9f1239;--primary-soft:#ffe9ee;--accent:#0d9488}
+.ws[data-pal="graphite"]{--primary:#334155;--primary-600:#1e293b;--primary-soft:#eef1f5;--accent:#64748b}
+@media screen{
+html[data-theme="dark"] .ws[data-pal="forest"]{--primary:#4ade80;--primary-600:#86efac;--primary-soft:#12301f;--accent:#fbbf24}
+html[data-theme="dark"] .ws[data-pal="sunset"]{--primary:#fb923c;--primary-600:#fdba74;--primary-soft:#3b2412;--accent:#f472b6}
+html[data-theme="dark"] .ws[data-pal="berry"]{--primary:#c084fc;--primary-600:#d8b4fe;--primary-soft:#2c1b45;--accent:#f472b6}
+html[data-theme="dark"] .ws[data-pal="ocean"]{--primary:#22d3ee;--primary-600:#67e8f9;--primary-soft:#10303a;--accent:#7aa7ff}
+html[data-theme="dark"] .ws[data-pal="rose"]{--primary:#fb7185;--primary-600:#fda4af;--primary-soft:#3f1d28;--accent:#2dd4bf}
+html[data-theme="dark"] .ws[data-pal="graphite"]{--primary:#cbd5e1;--primary-600:#e2e8f0;--primary-soft:#263147;--accent:#94a3b8}
+}
+.ws[data-font="classic"]{font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif}
+.ws[data-font="friendly"]{font-family:"Trebuchet MS","Segoe UI",Verdana,system-ui,sans-serif}
+.ws[data-shape="sharp"] :is(.card,.topic,.bq,.q,.opt,.persona,.fc-face,.ts,.chip,.badge,.bank span,.sec-n,.btn,.pos,.fb,.key-ans,textarea.notes,.blank-in,.srcbox,.art-tool,.art-quote,.art-link-box,.art-pnum){border-radius:3px}
+.ws[data-hero="solid"] .hero{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.ws[data-hero="solid"] .hero :is(.lead,.src,.src a){color:var(--on-primary)}
+.ws[data-hero="solid"] .hero .badge{background:var(--on-primary);color:var(--primary)}
+.ws[data-hero="plain"] .hero{background:none;border:0;border-bottom:3px solid var(--primary);border-radius:0;box-shadow:none;padding-left:0;padding-right:0}
+.ws[data-card="outline"] .card{box-shadow:none;border-width:1.5px}
+.ws[data-card="tint"] .card:not(.hero){box-shadow:none;border-color:transparent;background:var(--surface-2)}
+.ws[data-card="tint"] :is(.topic,.q,.bq,.persona,.chip,.opt,.fc-face,.ts,.srcbox,.art-quote,.art-link-box,.art-tool,.art-pnum){background:var(--surface)}
+.ws[data-card="tint"] .fc-back{background:var(--surface-2)}
+
+@media (max-width:600px){
+  .art-card{padding:22px 18px 24px}
+}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+
+@media print{
+  html,html[data-theme="dark"]{--bg:#fff;--surface:#fff;--surface-2:#fff;--border:#cbd5e1;--text:#000;--muted:#334155;--primary:#1e3a8a;--primary-soft:#fff;--on-primary:#fff;--shadow:none;--ok:#166534;--ok-soft:#fff;--bad:#991b1b;--bad-soft:#fff;--warn:#92400e;--warn-soft:#fff;--accent:#0f766e}
+  body{background:#fff;font-size:12px}
+  .no-print{display:none!important}
+  .print-only{display:block!important}
+  table.print-only{display:table!important}
+  .name-line{display:flex!important}
+  .ws{max-width:none;padding:0;gap:12px}
+  .card{box-shadow:none;break-inside:avoid;padding:14px;border-radius:8px}
+  .card.art-card{break-inside:auto;page-break-inside:auto;border-top:2px solid #000;padding:16px 20px}
+  .art-shell{max-width:none}
+  .art-header{break-inside:avoid;break-after:avoid;margin-bottom:14px}
+  .art-sub{break-after:avoid}
+  .art-prow,.art-quote,.art-list li{break-inside:avoid}
+  .art-body,.art-card[data-art-sz] .art-body{font-size:10.5pt;line-height:1.56}
+  .art-lead-p::first-letter{color:#000!important}
+  .art-quote{border-left-color:#334155;background:#f8fafc}
+  .hero{background:#fff}
+  .badge{background:#fff;color:#000;border:1px solid #000}
+  .topic,.persona,.q,.bq{break-inside:avoid}
+  textarea.notes{border:1px solid #94a3b8;min-height:90px;resize:none}
+  .opt{padding:4px 8px;margin-bottom:4px}
+  .ws[data-pal]{--primary-soft:#fff;--on-primary:#fff}
+  .ws[data-hero="solid"] .hero{background:#fff;color:#000;border-color:var(--border)}
+  .ws[data-hero="solid"] .hero :is(.lead,.src,.src a){color:var(--muted)}
+  .ws[data-hero="solid"] .hero .badge{background:#fff;color:#000}
+  .ws[data-card="tint"] .card:not(.hero){background:#fff;border-color:var(--border)}
+}
+</style>
+</head>
+<body>
+<div id="ws"></div>
+<script>
+function createWorksheet(root, d, opts) {
+  opts = opts || {};
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var norm = function (s) {
+    return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\s'-]/g, '').replace(/\s+/g, ' ').trim();
+  };
+  var safeUrl = function (u) {
+    return /^https?:\/\/[^\s<>"']+$/i.test(u || '') ? u : '';
+  };
+  var hostLabel = function (u) {
+    if (!u) return '';
+    try { return new URL(u).hostname.replace(/^www\./i, ''); } catch (e) { return ''; }
+  };
+
+  /* Format raw pasted text into published-article structure (plain text -> blocks) */
+  var parseArticleText = function (rawText, meta) {
+    meta = meta || {};
+    var normalized = String(rawText || '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/\u00a0/g, ' ')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n[ \t]+/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    if (!normalized) return { headline: meta.headline || '', byline: meta.byline || '', blocks: [], wordCount: 0 };
+
+    var hasBlankLines = /\n\s*\n/.test(normalized);
+    var endPunctRe = /[.!?\u2026]["'\u201d\u2019)\]]*$/;
+    var lowerStartRe = /^[a-z\u00e0-\u00ff]/;
+    var shortEndWordRe = /\b(?:a|an|the|and|or|but|of|in|on|at|to|for|with|from|by|as|into|over|that|this|these|those|is|are|was|were|be|has|have|had)$/i;
+    var bulletRe = /^(?:[-*\u2022\u2013\u2014])\s+(.*)$/;
+    var numListRe = /^\d{1,2}[.)]\s+(.*)$/;
+    var mdHeadRe = /^#{1,3}\s+(.*)$/;
+    var quoteRe = /^>\s?(.*)$/;
+
+    var looksLikeSubhead = function (line, standalone) {
+      if (!standalone) return false;
+      if (line.length < 3 || line.length > 80) return false;
+      if (bulletRe.test(line) || numListRe.test(line) || quoteRe.test(line)) return false;
+      if (/^["'\u201c\u2018]/.test(line)) return false;
+      var words = line.split(/\s+/).length;
+      if (words > 11) return false;
+      if (!/^[A-Z0-9\u00c0-\u00de]/.test(line)) return false;
+      if (/[.,;:!\u201d"\u2019']$/.test(line)) return false;
+      if (/\?$/.test(line) && (line.length > 65 || words > 10)) return false;
+      return true;
+    };
+
+    var looksLikeByline = function (line) {
+      if (!line || line.length > 90) return false;
+      if (/\.$/.test(line) && line.length > 45) return false;
+      if (/^[Bb]y\s+/.test(line)) {
+        if (/^[Bb]y\s+(?:the|this|that|then|now|contrast|far|comparison|chance|default|law|mistake|accident|design|nature|all|some|many|most|each|every|no|one|two|three|20\d\d|19\d\d)\b/i.test(line)) return false;
+        return /^[Bb]y\s+[A-Z\u00c0-\u00de][\w'\u2019-]+(?:\s+[A-Z\u00c0-\u00de][\w'\u2019.-]+){0,3}(?:\s*[|\u00b7\u2022,\u2013\u2014-]\s*.+)?$/.test(line);
+      }
+      if (/^(?:published|updated|posted)\s*:?\s+/i.test(line) && line.length <= 70) return true;
+      if (/^\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{4}(?:\s*[|\u00b7\u2022-]\s*.+)?$/i.test(line)) return true;
+      if (/^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+\d{4}(?:\s*[|\u00b7\u2022-]\s*.+)?$/i.test(line)) return true;
+      return false;
+    };
+
+    var rawChunks = hasBlankLines ? normalized.split(/\n{2,}/) : [normalized];
+    var blocks = [];
+
+    rawChunks.forEach(function (chunk) {
+      var lines = chunk.split('\n').map(function (l) { return l.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      if (!lines.length) return;
+      var i = 0;
+      while (i < lines.length) {
+        var ln = lines[i];
+        var mMd = ln.match(mdHeadRe);
+        if (mMd) {
+          blocks.push({ type: 'sub', text: mMd[1].trim(), md: true });
+          i += 1;
+          continue;
+        }
+        if (quoteRe.test(ln)) {
+          var qLines = [];
+          while (i < lines.length && quoteRe.test(lines[i])) {
+            qLines.push(lines[i].replace(quoteRe, '$1').trim());
+            i += 1;
+          }
+          blocks.push({ type: 'quote', text: qLines.filter(Boolean).join(' ') });
+          continue;
+        }
+        if (bulletRe.test(ln)) {
+          var bItems = [];
+          while (i < lines.length && bulletRe.test(lines[i])) {
+            bItems.push(lines[i].replace(bulletRe, '$1').trim());
+            i += 1;
+          }
+          blocks.push({ type: 'ul', items: bItems.filter(Boolean) });
+          continue;
+        }
+        if (numListRe.test(ln)) {
+          var nItems = [];
+          while (i < lines.length && numListRe.test(lines[i])) {
+            nItems.push(lines[i].replace(numListRe, '$1').trim());
+            i += 1;
+          }
+          blocks.push({ type: 'ol', items: nItems.filter(Boolean) });
+          continue;
+        }
+
+        var pLines = [];
+        while (i < lines.length && !mdHeadRe.test(lines[i]) && !quoteRe.test(lines[i]) && !bulletRe.test(lines[i]) && !numListRe.test(lines[i])) {
+          pLines.push(lines[i]);
+          i += 1;
+        }
+
+        if (pLines.length === 1) {
+          blocks.push({ type: 'p', text: pLines[0], standalone: hasBlankLines && lines.length === 1 });
+        } else {
+          var wrapCount = 0;
+          var endsSentCount = 0;
+          for (var j = 0; j < pLines.length - 1; j++) {
+            if (endPunctRe.test(pLines[j])) endsSentCount += 1;
+            else if (lowerStartRe.test(pLines[j + 1])) wrapCount += 1;
+          }
+          var treatAsWrapped = wrapCount > 0 && wrapCount >= endsSentCount;
+          if (treatAsWrapped) {
+            var cur = pLines[0];
+            for (var k = 1; k < pLines.length; k++) {
+              var next = pLines[k];
+              var shouldJoin = lowerStartRe.test(next) ||
+                (!endPunctRe.test(cur) && (cur.length > 65 || shortEndWordRe.test(cur)));
+              if (shouldJoin) cur = cur + ' ' + next;
+              else {
+                blocks.push({ type: 'p', text: cur, standalone: false });
+                cur = next;
+              }
+            }
+            blocks.push({ type: 'p', text: cur, standalone: false });
+          } else {
+            pLines.forEach(function (pl) {
+              blocks.push({ type: 'p', text: pl, standalone: false });
+            });
+          }
+        }
+      }
+    });
+
+    var headline = String(meta.headline || '').trim();
+    var byline = String(meta.byline || '').trim();
+
+    if (blocks.length > 0 && blocks[0].type === 'sub' && blocks[0].md && !headline) {
+      headline = blocks.shift().text;
+    } else if (blocks.length > 1 && blocks[0].type === 'p') {
+      var first = blocks[0].text;
+      if (headline && first.toLowerCase() === headline.toLowerCase()) {
+        blocks.shift();
+      } else if (!headline && first.length >= 4 && first.length <= 115 && !/[.,;:!\u201d"]$/.test(first) && !/^["'\u201c]/.test(first) && first.split(/\s+/).length <= 18 && !looksLikeByline(first)) {
+        headline = blocks.shift().text;
+      }
+    }
+
+    if (!byline && blocks.length > 1 && blocks[0].type === 'p' && looksLikeByline(blocks[0].text)) {
+      byline = blocks.shift().text;
+    }
+
+    var outBlocks = [];
+    for (var idx = 0; idx < blocks.length; idx++) {
+      var bl = blocks[idx];
+      if (bl.type === 'p' && !bl.md) {
+        if (idx === 0 && !byline && blocks.length > 1 && looksLikeByline(bl.text)) {
+          byline = bl.text;
+          continue;
+        }
+        if (idx < blocks.length - 1 && looksLikeSubhead(bl.text, bl.standalone)) {
+          outBlocks.push({ type: 'sub', text: bl.text });
+          continue;
+        }
+      }
+      outBlocks.push(bl);
+    }
+
+    var wc = 0;
+    outBlocks.forEach(function (bl) {
+      if (bl.items) bl.items.forEach(function (it) { wc += (it.match(/\S+/g) || []).length; });
+      else if (bl.text) wc += (bl.text.match(/\S+/g) || []).length;
+    });
+
+    return { headline: headline, byline: byline, blocks: outBlocks, wordCount: wc };
+  };
+
+  var L = 'ABCDEFGH';
+  var n = 0;
+  var head = function (t, sub) {
+    n += 1;
+    return '<div class="sec-h"><span class="sec-n">' + n + '</span><div><h2>' + esc(t) + '</h2>' +
+      (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div></div>';
+  };
+  var srcUrl = safeUrl(d.sourceUrl || (d.article && d.article.sourceUrl) || '');
+  var art = d.article || null;
+  var artUrl = safeUrl((art && art.sourceUrl) || srcUrl);
+  var hasArtText = !!(art && art.mode === 'text' && art.text);
+  var hasArtCard = !!(art && (hasArtText || artUrl));
+  var firstQTarget = d.comprehension ? 'ws-comp' : (d.tfng ? 'ws-tfng' : '');
+  var h = '';
+
+  /* one renderer for multiple-choice and True/False/Not given */
+  var questionHtml = function (list, prefix, tf) {
+    return list.map(function (q, i) {
+      var optsHtml = q.options.map(function (o, j) {
+        var lab = tf ? '' : '<span class="opt-l">' + L[j] + '</span>';
+        return '<label class="opt' + (j === q.correct ? ' is-correct' : '') + '"><input type="radio" name="' + prefix + i + '" value="' + j + '">' +
+          lab + '<span>' + esc(o) + '</span></label>';
+      }).join('');
+      var ansLabel = tf ? q.options[q.correct] : L[q.correct];
+      return '<div class="q" data-correct="' + q.correct + '" data-tf="' + (tf ? '1' : '') + '"><p class="q-t">' + (i + 1) + '. ' + esc(q.question) + '</p>' +
+        (tf ? '<div class="tf-row">' + optsHtml + '</div>' : optsHtml) +
+        '<div class="fb"><span class="fb-res"></span><span class="key-ans">Answer: ' + esc(ansLabel) + '</span>' + esc(q.explanation) + '</div></div>';
+    }).join('');
+  };
+
+  h += '<div class="ws-bar no-print">' +
+    '<button type="button" class="btn" data-act="key" aria-pressed="false">🔑 Answer key: Off</button>' +
+    '<button type="button" class="btn" data-act="print">🖨 Print / PDF</button></div>';
+
+  h += '<header class="card hero"><div><span class="badge">CEFR ' + esc(d.cefrLevel) + '</span>' +
+    (d.demo ? ' <span class="badge badge-warn">Demo content</span>' : '') + '</div>' +
+    '<h1>' + esc(d.title) + '</h1>' +
+    (d.subtitle ? '<p class="lead">' + esc(d.subtitle) + '</p>' : '') +
+    '<div class="name-line print-only"><span>Name: ____________________</span><span>Date: ____________</span></div>' +
+    (srcUrl ? '<p class="src"><span class="print-only">Article: </span><a class="no-print" href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(srcUrl) + '</a><span class="print-only">' + esc(srcUrl) + '</span></p>' : '') +
+    '</header>';
+
+  if (d.warmup) {
+    h += '<section class="card">' + head('Warm-up & discussion', 'Talk about these topics before you read the article.') +
+      '<div class="grid3">' + d.warmup.questions.map(function (q, i) {
+        return '<div class="topic"><span class="topic-l">Topic ' + L[i] + '</span><p>' + esc(q) + '</p></div>';
+      }).join('') + '</div>' +
+      '<div class="starters no-print" role="group" aria-label="Sentence starters">' + d.warmup.starters.map(function (s) {
+        return '<button type="button" class="chip" data-starter="' + esc(s) + '">+ ' + esc(s) + '</button>';
+      }).join('') + '</div>' +
+      '<p class="print-only" style="margin:10px 0"><b>Useful phrases:</b> ' + esc(d.warmup.starters.join('  •  ')) + '</p>' +
+      '<textarea class="notes" rows="3" aria-label="Discussion notes" placeholder="Write your ideas here…"></textarea></section>';
+  }
+
+  if (d.vocab) {
+    h += '<section class="card">' + head('Key vocabulary', 'Click a card to see the meaning. Use 🔊 to hear the word.');
+    h += '<div class="fc-grid no-print">' + d.vocab.list.map(function (v) {
+      return '<div class="fc-wrap"><button type="button" class="fc" data-flip aria-pressed="false" aria-label="Flip card: ' + esc(v.term) + '">' +
+        '<span class="fc-in"><span class="fc-face fc-front"><span><span class="pos">' + esc(v.partOfSpeech) + '</span>' +
+        '<span class="fc-term">' + esc(v.term) + '</span><span class="fc-ph">' + esc(v.phonetic) + '</span></span>' +
+        '<span class="fc-hint">Tap to flip ➔</span></span>' +
+        '<span class="fc-face fc-back"><span><span class="fc-lab">Meaning</span><span class="fc-def">' + esc(v.definition) + '</span></span>' +
+        '<span class="fc-ex">“' + esc(v.example) + '”</span></span></span></button>' +
+        '<button type="button" class="fc-speak" data-speak="' + esc(v.term) + '" aria-label="Pronounce ' + esc(v.term) + '">🔊</button></div>';
+    }).join('') + '</div>';
+    h += '<table class="vtable print-only"><thead><tr><th>Word</th><th>Type</th><th>Meaning</th><th>Example</th></tr></thead><tbody>' +
+      d.vocab.list.map(function (v) {
+        return '<tr><td><b>' + esc(v.term) + '</b><br>' + esc(v.phonetic) + '</td><td>' + esc(v.partOfSpeech) + '</td><td>' + esc(v.definition) + '</td><td><i>' + esc(v.example) + '</i></td></tr>';
+      }).join('') + '</tbody></table>';
+    if (d.vocab.quiz.length) {
+      var bank = d.vocab.quiz.map(function (q) { return q.answer; }).sort(function (a, b) { return a.toLowerCase().localeCompare(b.toLowerCase()); });
+      h += '<h3 class="mini">Fill in the blanks</h3><div class="bank" aria-label="Word bank">' +
+        bank.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
+      h += d.vocab.quiz.map(function (q, i) {
+        return '<div class="bq" data-answer="' + esc(q.answer) + '"><p><b>' + (i + 1) + '.</b> ' +
+          esc(q.sentence).replace(/_{2,}/g, '<span class="blank"></span>') + '</p>' +
+          '<div class="bq-row no-print"><input class="blank-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer for sentence ' + (i + 1) + '" placeholder="Type the word…">' +
+          '<button type="button" class="btn btn-sm btn-primary" data-check>Check</button><span class="res" aria-live="polite"></span></div>' +
+          '<p class="key-ans">Answer: ' + esc(q.answer) + '</p></div>';
+      }).join('');
+    }
+    h += '</section>';
+  }
+
+  if (hasArtCard) {
+    var pubLabel = art.sourceName || hostLabel(artUrl) || (hasArtText ? 'Reading passage' : 'External article');
+    if (hasArtText) {
+      var parsed = parseArticleText(art.text, { headline: art.headline, byline: art.byline });
+      var headline = parsed.headline || d.title;
+      var showDeck = d.subtitle && d.subtitle.trim().toLowerCase() !== headline.trim().toLowerCase();
+      var mins = Math.max(1, Math.round(parsed.wordCount / 180));
+      var pNum = 0;
+      var firstParaDone = false;
+
+      var bodyHtml = parsed.blocks.map(function (bl) {
+        if (bl.type === 'sub') return '<h3 class="art-sub">' + esc(bl.text) + '</h3>';
+        if (bl.type === 'quote') return '<blockquote class="art-quote">' + esc(bl.text) + '</blockquote>';
+        if (bl.type === 'ul' || bl.type === 'ol') {
+          var tag = bl.type;
+          return '<' + tag + ' class="art-list">' + bl.items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</' + tag + '>';
+        }
+        pNum += 1;
+        var dropCap = !firstParaDone && bl.text.length >= 60 && /^[A-Za-z\u00c0-\u00ff]/.test(bl.text);
+        if (!firstParaDone) firstParaDone = true;
+        return '<div class="art-prow"><span class="art-pnum" aria-hidden="true">' + pNum + '</span>' +
+          '<p class="art-p' + (dropCap ? ' art-lead-p' : '') + '">' + esc(bl.text) + '</p></div>';
+      }).join('');
+
+      h += '<section class="card art-card" id="ws-article" data-art-sz="1">' +
+        head('Read the article', 'Read carefully before moving on to the questions.') +
+        '<article class="art-shell">' +
+          '<header class="art-header">' +
+            '<div class="art-kicker-row">' +
+              '<span class="art-pub">' + esc(pubLabel) + '</span>' +
+              '<div class="art-meta-right">' +
+                '<span class="art-readtime">' + parsed.wordCount.toLocaleString() + ' words · ~' + mins + ' min read</span>' +
+                '<div class="art-tools no-print" role="group" aria-label="Reading display options">' +
+                  '<button type="button" class="art-tool" data-art-size="down" aria-label="Decrease article text size" title="Smaller text">A−</button>' +
+                  '<button type="button" class="art-tool" data-art-size="up" aria-label="Increase article text size" title="Larger text">A+</button>' +
+                  '<button type="button" class="art-tool" data-art-num aria-pressed="false" title="Show or hide paragraph numbers">¶ #</button>' +
+                  '<button type="button" class="art-tool" data-art-font aria-pressed="false" title="Switch between serif and sans-serif font">Aa Sans</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<h2 class="art-headline">' + esc(headline) + '</h2>' +
+            (showDeck ? '<p class="art-deck">' + esc(d.subtitle) + '</p>' : '') +
+            ((parsed.byline || artUrl) ? '<div class="art-byline">' +
+              '<span class="art-byline-main">' + esc(parsed.byline || pubLabel) + '</span>' +
+              (artUrl ? '<a class="no-print" href="' + esc(artUrl) + '" target="_blank" rel="noopener noreferrer">View original source ↗</a>' : '') +
+            '</div>' : '') +
+          '</header>' +
+          '<div class="art-body">' + bodyHtml + '</div>' +
+          '<footer class="art-end">' +
+            '<span class="art-end-src"><span class="art-end-mark" aria-hidden="true"></span>' +
+              (artUrl ? 'Source: <a class="no-print" href="' + esc(artUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(artUrl) + '</a><span class="print-only">' + esc(artUrl) + '</span>' : 'End of article') +
+            '</span>' +
+            (firstQTarget ? '<button type="button" class="btn btn-sm no-print" data-jump="' + firstQTarget + '">↓ Go to questions</button>' : '') +
+          '</footer>' +
+        '</article></section>';
+    } else {
+      var linkTitle = art.headline || d.title;
+      h += '<section class="card art-card" id="ws-article">' +
+        head('Read the article', 'Open the link below to read the full article, then return to answer the questions.') +
+        '<div class="art-shell">' +
+          '<div class="art-kicker-row">' +
+            '<span class="art-pub">' + esc(pubLabel) + '</span>' +
+            '<span class="art-readtime">External article</span>' +
+          '</div>' +
+          '<h2 class="art-headline">' + esc(linkTitle) + '</h2>' +
+          (d.subtitle && d.subtitle.trim().toLowerCase() !== linkTitle.trim().toLowerCase() ? '<p class="art-deck">' + esc(d.subtitle) + '</p>' : '') +
+          (art.byline ? '<div class="art-byline"><span class="art-byline-main">' + esc(art.byline) + '</span></div>' : '') +
+          '<div class="art-link-box">' +
+            '<div class="art-link-info"><p>Opens the original article in a new tab. Once you have finished reading, come back here to complete the exercises.</p>' +
+            '<span class="art-link-url">' + esc(artUrl) + '</span></div>' +
+            '<a class="btn btn-primary no-print" href="' + esc(artUrl) + '" target="_blank" rel="noopener noreferrer">Read the full article ↗</a>' +
+          '</div>' +
+        '</div></section>';
+    }
+  }
+
+  if (d.comprehension) {
+    var compSub = hasArtText ? 'Answer these questions based on the article above.' : 'Read the article, then choose the best answer.';
+    var compBar = '';
+    if (hasArtText) {
+      compBar = '<div class="srcbox no-print" style="margin-bottom:14px"><p>📰 Need to check a detail while answering?</p><div class="srcbox-btns">' +
+        '<button type="button" class="btn btn-sm" data-jump="ws-article">↑ Back to article</button>' +
+        (artUrl ? '<a class="btn btn-sm" href="' + esc(artUrl) + '" target="_blank" rel="noopener noreferrer">Original ↗</a>' : '') +
+        '</div></div>';
+    } else if (artUrl) {
+      compBar = '<div class="srcbox no-print" style="margin-bottom:14px"><p>📰 Read the article first, then answer the questions.</p>' +
+        '<a class="btn btn-sm" href="' + esc(artUrl) + '" target="_blank" rel="noopener noreferrer">Open article ↗</a></div>';
+    }
+    h += '<section class="card" id="ws-comp">' + head('Comprehension', compSub) + compBar +
+      questionHtml(d.comprehension, 'mcq', false) + '</section>';
+  }
+
+  if (d.tfng) {
+    var tfBar = hasArtText
+      ? '<div class="srcbox no-print" style="margin-bottom:14px"><p>📰 Check the exact wording in the article before choosing “Not given”.</p>' +
+        '<button type="button" class="btn btn-sm" data-jump="ws-article">↑ Back to article</button></div>'
+      : '';
+    h += '<section class="card" id="ws-tfng">' + head('True, False or Not given?', 'Decide if each statement matches the article. Choose “Not given” if the article does not say.') +
+      tfBar + questionHtml(d.tfng, 'tf', true) + '</section>';
+  }
+
+  if (d.debrief) {
+    h += '<section class="card">' + head('Role-play & reflection', 'Pick a role and answer from that person’s point of view.') +
+      '<div class="grid2">' + d.debrief.personas.map(function (p) {
+        return '<div class="persona"><div class="persona-h"><span class="ic" aria-hidden="true">' + esc(p.icon) + '</span><span>' + esc(p.name) + '</span></div>' +
+          '<p class="pr">“' + esc(p.prompt) + '”</p>' +
+          '<textarea class="notes" rows="3" aria-label="Response as ' + esc(p.name) + '" placeholder="Write your response…"></textarea></div>';
+      }).join('') + '</div></section>';
+  }
+
+  root.innerHTML = '<div class="ws">' + h + '</div>';
+  var ws = root.querySelector('.ws');
+
+  /* look & feel: purely visual, applied as data-* attributes (CSS above does the rest) */
+  function setStyle(st) {
+    st = st || {};
+    ['pal', 'font', 'shape', 'hero', 'card'].forEach(function (k) {
+      var v = st[k];
+      if (typeof v === 'string' && /^[a-z]{2,12}$/.test(v)) ws.setAttribute('data-' + k, v);
+      else ws.removeAttribute('data-' + k);
+    });
+  }
+  setStyle(opts.style);
+
+  function setKey(on) {
+    ws.classList.toggle('show-key', on);
+    var b = root.querySelector('[data-act="key"]');
+    if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = '🔑 Answer key: ' + (on ? 'On' : 'Off'); }
+  }
+  function checkBlank(bq) {
+    var inp = bq.querySelector('.blank-in'), res = bq.querySelector('.res');
+    var v = norm(inp.value);
+    if (!v) { res.className = 'res'; res.textContent = ''; inp.focus(); return; }
+    var ok = v === norm(bq.getAttribute('data-answer'));
+    res.className = 'res ' + (ok ? 'ok' : 'bad');
+    res.textContent = ok ? '✓ Correct!' : '✗ Not quite, try again';
+  }
+  root.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-act],[data-flip],[data-speak],[data-starter],[data-check],[data-art-size],[data-art-num],[data-art-font],[data-jump]') : null;
+    if (!t || !root.contains(t)) return;
+    if (t.hasAttribute('data-act')) {
+      if (t.getAttribute('data-act') === 'key') setKey(!ws.classList.contains('show-key'));
+      else window.print();
+    } else if (t.hasAttribute('data-flip')) {
+      t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    } else if (t.hasAttribute('data-speak')) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(t.getAttribute('data-speak'));
+        u.lang = 'en-GB'; u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    } else if (t.hasAttribute('data-starter')) {
+      var sec = t.closest('section');
+      var ta = sec ? sec.querySelector('textarea.notes') : null;
+      if (ta) {
+        ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + t.getAttribute('data-starter') + ' ';
+        ta.focus();
+      }
+    } else if (t.hasAttribute('data-check')) {
+      checkBlank(t.closest('.bq'));
+    } else if (t.hasAttribute('data-art-size')) {
+      var card = t.closest('.art-card');
+      if (!card) return;
+      var sz = parseInt(card.getAttribute('data-art-sz') || '1', 10);
+      sz = t.getAttribute('data-art-size') === 'up' ? Math.min(3, sz + 1) : Math.max(0, sz - 1);
+      card.setAttribute('data-art-sz', String(sz));
+      var bDown = card.querySelector('[data-art-size="down"]'), bUp = card.querySelector('[data-art-size="up"]');
+      if (bDown) bDown.disabled = sz <= 0;
+      if (bUp) bUp.disabled = sz >= 3;
+    } else if (t.hasAttribute('data-art-num')) {
+      var cardN = t.closest('.art-card');
+      if (!cardN) return;
+      var on = cardN.classList.toggle('show-pnum');
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    } else if (t.hasAttribute('data-art-font')) {
+      var cardF = t.closest('.art-card');
+      if (!cardF) return;
+      var sans = cardF.classList.toggle('art-sans');
+      t.setAttribute('aria-pressed', sans ? 'true' : 'false');
+      t.textContent = sans ? 'Aa Serif' : 'Aa Sans';
+    } else if (t.hasAttribute('data-jump')) {
+      var dest = root.querySelector('#' + t.getAttribute('data-jump'));
+      if (dest) dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('blank-in')) {
+      e.preventDefault();
+      checkBlank(e.target.closest('.bq'));
+    }
+  });
+  root.addEventListener('change', function (e) {
+    var r = e.target;
+    if (!r || r.type !== 'radio') return;
+    var q = r.closest('.q');
+    if (!q) return;
+    var tf = q.getAttribute('data-tf') === '1';
+    var correct = parseInt(q.getAttribute('data-correct'), 10), picked = parseInt(r.value, 10);
+    var opts = q.querySelectorAll('.opt');
+    for (var i = 0; i < opts.length; i++) opts[i].classList.remove('good', 'bad');
+    opts[picked].classList.add(picked === correct ? 'good' : 'bad');
+    if (picked !== correct) opts[correct].classList.add('good');
+    q.classList.add('answered');
+    var res = q.querySelector('.fb-res');
+    res.className = 'fb-res ' + (picked === correct ? 'ok' : 'bad');
+    var right = tf ? opts[correct].textContent.trim() : L[correct];
+    res.textContent = picked === correct ? '✓ Correct!' : '✗ The answer is ' + right + '.';
+  });
+  return { setKey: setKey, setStyle: setStyle };
+}
+createWorksheet(document.getElementById("ws"), {"title":"Supermarket Cyber Crisis in Australia","subtitle":"Explore how cyberattacks on Woolworths disrupted nationwide food supply chains and isolated remote towns.","cefrLevel":"B2","sourceUrl":"","article":{"mode":"text","headline":"","sourceName":"","byline":"","sourceUrl":"","text":"Australia's supermarket crisis: Woolworths cyberattacks leave shelves empty and regional communities worried\nCyber criminals have disrupted Australia's largest supermarket chain, creating serious problems for customers, employees, farmers and food suppliers. For people living in remote communities, the consequences could be particularly severe.\n\nBy National News Desk\n\nAustralia's supermarket supply chain is facing an unprecedented challenge after a series of cyberattacks disrupted the operations of Woolworths, the country's largest supermarket group. With Christmas approaching, the attacks have affected everything from online grocery shopping to the distribution of fresh food, leaving some supermarket shelves empty and raising concerns about food supplies in regional and remote communities.\n\nThe problems began in early December 2026, when cyber criminals gained access to Woolworths systems. The company responded by shutting down several important digital services to protect its network and customer information. A further incident on 8 December caused major disruption to its online shopping services and internal supply-chain operations.\n\nThe consequences have been significant. Woolworths has confirmed that the disruption cost the company approximately A$180 million in sales during the first five days following the shutdown. Its online shopping services are not expected to return until 2027, meaning customers will have to make alternative arrangements during the busy Christmas period.\n\nThe company has apologised to customers and confirmed that hundreds of engineers and cybersecurity specialists are working in shifts to restore its systems. However, the recovery process is proving complicated because modern supermarket operations depend on interconnected computer systems to manage stock, deliveries, staff schedules and customer orders.\nEmpty shelves and confusion across the country\nAlthough Woolworths supermarkets remain open, many stores are experiencing shortages of essential products, particularly fresh fruit, vegetables, meat and dairy products.\n\nThe problem is not necessarily a lack of food in Australia. Instead, the company is struggling to coordinate the movement of products from suppliers and distribution centres to individual supermarkets.\n\nBefore the attacks, computer systems helped managers know exactly how much stock was available, what needed to be ordered and where deliveries should go. With these systems unavailable or unreliable, employees have had to return to more traditional methods, including physically checking shelves and recording stock levels by hand.\n\nAccording to reports from the Australian Broadcasting Corporation (ABC), some stores have received incorrect or unexpected deliveries. In one example, a supermarket received a large quantity of flour despite having no bakery operation. Other employees reported problems with products that could not be correctly scanned at checkout.\n\nThe disruption has also affected staff. Some casual workers have had their shifts cancelled, while permanent employees have been asked whether they would like to take leave. Suppliers are also suffering because deliveries have been cancelled or delayed.\nRemote communities face the greatest difficulties\nThe situation is particularly serious in remote parts of South Australia, where residents have very few alternatives when a supermarket runs out of food.\n\nOne example is Roxby Downs, a town of approximately 4,000 people, situated in the Australian outback. Its Woolworths supermarket is the only supermarket in the town and also supplies people living in nearby communities, including Andamooka, Woomera and surrounding rural properties.\n\nThe next closest supermarket is in Port Augusta, approximately 260 kilometres away. This represents a journey of around three hours each way, or a six-hour round trip.\n\nFor residents, the disruption has become more than an inconvenience. Some families have been forced to make the long journey to buy basic groceries, particularly meat, dairy products and fresh fruit and vegetables.\n\nOne local resident, Mel Gent, told ABC News that her family had struggled to find suitable food. She explained that she had a child with autism who would only eat a particular type of yoghurt. With that product unavailable locally, she decided to drive to Port Augusta with her two children.\n\nShe also knew of at least five other families who had made the same journey.\n\nAnother resident, Leila Day, who lives in the nearby community of Andamooka, said that supermarket supplies were arriving in small quantities and unpredictably. A product might be available one day but completely out of stock the next.\n\nThe situation raises an important question about how supermarket companies should manage their priorities during a crisis. Should stores in large cities receive the same priority as isolated communities where there is no alternative? Residents in Roxby Downs argue that remote stores should receive additional support because their customers cannot simply visit another supermarket. \nABC News+1\n\nA costly recovery for Woolworths and its suppliers\nWoolworths is attempting to restore normal operations by using alternative distribution methods. Some products are now being delivered directly from suppliers to individual supermarkets, avoiding the usual distribution centres.\n\nThe company has also started restoring some of its core computer systems. However, deliveries remain slower and less predictable than normal.\n\nThe financial consequences are considerable. Woolworths reported approximately A$180 million in lost sales during the first five days of the major disruption. Analysts at UBS have estimated that the total impact on quarterly sales could reach approximately A$1.1 billion, although this is a forecast rather than a confirmed loss.\n\nFood producers are also feeling the pressure. When supermarkets cannot receive their usual deliveries, farmers and manufacturers may have to store products for longer, reduce production or even throw away food that cannot be sold in time. \nABC News+2\n\n\nMeanwhile, the cyberattack has become part of a wider security problem affecting Australian businesses. Woolworths is not the only major organisation to experience digital disruption, and government officials have warned that cyber threats are likely to remain a serious concern.\nWhat happens next?\nWoolworths says that deliveries are improving and that all its Australian stores remain open. Nevertheless, the company faces a difficult task: restoring customer confidence while rebuilding the computer systems that control much of its business.\n\nFor customers in major cities, the immediate problem may be having fewer products to choose from. For people in remote communities, however, the consequences can be much more serious.\n\nThe events have exposed the vulnerability of Australia's food distribution network, which depends heavily on a small number of large supermarket companies and complex digital systems.\n\nThe central question is no longer simply how quickly Woolworths can restore its online shopping service. It is whether Australia's food supply network is sufficiently prepared to continue operating when its technology fails.\n\nAs millions of Australians prepare for Christmas, the crisis is a reminder that supermarket shelves do not fill themselves. Behind every product is a complicated network of farmers, manufacturers, transport companies, distribution centres and computer systems. When one important part of that network breaks down, the consequences can reach even the most isolated communities."},"warmup":{"questions":["How much do you rely on online shopping and digital grocery delivery in your daily life?","What challenges do you think people living in remote rural towns face during a major supply shortage?","In what ways are modern businesses vulnerable to disruptions in their computer networks?"],"starters":["I usually buy my groceries by...","People in isolated areas might struggle because...","When digital systems fail, companies typically have to..."]},"vocab":{"list":[{"term":"supply chain","partOfSpeech":"noun","phonetic":"/səˈplaɪ tʃeɪn/","definition":"The connected network of individuals, organizations, resources, activities, and technology involved in the creation and sale of a product.","example":"A delay at the port can disrupt the entire supply chain for clothing manufacturers."},{"term":"distribution centre","partOfSpeech":"noun","phonetic":"/ˌdɪstrɪˈbjuːʃən ˈsentə/","definition":"A specialized building stocked with products to be redistributed to retail locations.","example":"The company opened a massive distribution centre to speed up deliveries to local stores."},{"term":"shortage","partOfSpeech":"noun","phonetic":"/ˈʃɔːtɪdʒ/","definition":"A situation where there is not enough of something that is needed.","example":"Dry weather over the summer led to a severe shortage of fresh vegetables."},{"term":"interconnected","partOfSpeech":"adjective","phonetic":"/ˌɪntəkəˈnektɪd/","definition":"Having all parts linked or connected with one another.","example":"Modern financial markets are deeply interconnected across the globe."},{"term":"vulnerability","partOfSpeech":"noun","phonetic":"/ˌvʌlnərəˈbɪləti/","definition":"The quality or state of being exposed to the possibility of being attacked or harmed.","example":"The recent storm exposed the vulnerability of the island's power grid."},{"term":"forecast","partOfSpeech":"noun","phonetic":"/ˈfɔːkɑːst/","definition":"A prediction or estimate of future events, especially coming weather or financial trends.","example":"Economic analysts released a positive forecast for the retail sector next quarter."},{"term":"isolated","partOfSpeech":"adjective","phonetic":"/ˈaɪsəleɪtɪd/","definition":"Far away from other places, buildings, or people; remote.","example":"They decided to spend a quiet weekend in an isolated cabin in the mountains."},{"term":"inconvenience","partOfSpeech":"noun","phonetic":"/ˌɪnkənˈviːniəns/","definition":"Trouble or difficulty caused to one's personal comfort or progress.","example":"The temporary closure of the main elevator was a minor inconvenience for visitors."}],"quiz":[{"sentence":"The factory had to temporarily halt production due to an unexpected ___ of raw materials.","answer":"shortage"},{"sentence":"Trucks leave the large ___ every night loaded with goods for supermarkets across the region.","answer":"distribution centre"},{"sentence":"Financial experts published a bleak ___ regarding next year's corporate profits.","answer":"forecast"},{"sentence":"Living in such an ___ village means it takes hours to drive to the nearest hospital.","answer":"isolated"},{"sentence":"Because all company databases are ___, a failure in one department quickly affects the others.","answer":"interconnected"},{"sentence":"A breakdown anywhere along the global ___ can cause retail prices to rise sharply.","answer":"supply chain"}]},"comprehension":[{"question":"What triggered the operational problems at Woolworths?","options":["A severe winter storm that blocked transport roads","A series of cyberattacks by criminals","A nationwide strike by delivery drivers","An unexpected drop in customer demand"],"correct":1,"explanation":"The text states that cyber criminals disrupted operations and gained access to Woolworths systems."},{"question":"How did supermarket employees manage inventory after the cyber incidents?","options":["They used a backup online cloud system","They relied completely on automated supplier updates","They returned to traditional methods like manual checks","They stopped tracking stock levels entirely"],"correct":2,"explanation":"Employees had to return to traditional methods, including physically checking shelves and recording stock by hand."},{"question":"Why did Roxby Downs residents face particular difficulties?","options":["Their local supermarket was permanently closed","They had no alternative stores nearby and faced long journeys","They were banned from shopping online by local authorities","The town refused to accept food deliveries"],"correct":1,"explanation":"Roxby Downs has only one supermarket, and the next closest store is a six-hour round trip away."},{"question":"What action did Woolworths take immediately after discovering unauthorized access?","options":["They closed all physical supermarkets across the country","They shut down several important digital services","They raised product prices to cover potential losses","They outsourced all deliveries to foreign companies"],"correct":1,"explanation":"The company responded by shutting down several important digital services to protect its network and data."},{"question":"What broader issue does the crisis highlight for Australia?","options":["The decline of physical shopping malls","The high cost of agricultural production","The vulnerability of a food network dependent on complex digital systems","The lack of interest in rural community development"],"correct":2,"explanation":"The events exposed the vulnerability of a distribution network heavily dependent on complex digital systems."}],"tfng":[{"question":"Woolworths supermarkets completely closed their doors to the public during the cyberattack crisis.","options":["True","False","Not given"],"correct":1,"explanation":"The text explicitly notes that Woolworths supermarkets remain open despite the shortages."},{"question":"The first cyberattack on Woolworths occurred in early December 2026.","options":["True","False","Not given"],"correct":0,"explanation":"The article states that the problems began in early December 2026 when criminals gained access to systems."},{"question":"UBS analysts confirmed that Woolworths suffered an exact loss of A$1.1 billion.","options":["True","False","Not given"],"correct":1,"explanation":"The article clarifies that the A$1.1 billion figure is a forecast rather than a confirmed loss."},{"question":"Mel Gent drove her children to Port Augusta because her child needed a specific brand of yoghurt.","options":["True","False","Not given"],"correct":0,"explanation":"She made the long trip because her autistic child would only eat a particular type of yoghurt that was locally unavailable."},{"question":"Farmers and food manufacturers never experience any negative effects when supermarkets face delivery delays.","options":["True","False","Not given"],"correct":1,"explanation":"Suppliers suffer because food producers may have to store items longer, reduce output, or throw food away."},{"question":"Government officials have warned that digital threats will likely remain a serious concern for Australian businesses.","options":["True","False","Not given"],"correct":0,"explanation":"The text mentions that government officials have warned that cyber threats are likely to remain a serious concern."}],"debrief":{"personas":[{"name":"Woolworths Supply Chain Manager","icon":"👨‍💼","prompt":"How do you coordinate stock deliveries when all the automated computer tracking systems are offline?"},{"name":"Roxby Downs Resident","icon":"🚗","prompt":"How does it feel to drive six hours just to buy basic groceries for your family?"},{"name":"Local Agricultural Supplier","icon":"🚜","prompt":"What happens to your fresh produce when supermarkets cancel or delay their scheduled orders?"},{"name":"Cybersecurity Specialist","icon":"💻","prompt":"Why is restoring a massive retail network's interconnected digital architecture so complicated?"}]}}, {style: {"pal":"forest","font":"classic","shape":"sharp","hero":"plain","card":"outline"}});
+</script>
+</body>
+</html>
